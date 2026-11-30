@@ -1,0 +1,525 @@
+---
+title: AgentScope 入门教程
+description: 从零开始搭建你的第一个多 AI Agent 应用。涵盖安装、Agent 创建、工具集成和多 Agent 协作。
+---
+
+# AgentScope 入门教程
+
+本指南带你从安装到构建一个完整可运行的多 Agent 应用。
+
+:::note
+AgentScope 2.x 完全基于异步运行（async-first）。所有 Agent 调用必须使用 `await`，并且要在 `async def` 函数内部运行。
+:::
+
+## 什么是 AgentScope？
+
+AgentScope 是一个开源 Python 框架，专为构建**多 Agent 系统**而设计——多个 AI Agent 可以协作、通信、共同解决复杂任务。无论是研究助手、编程工具，还是自动化工作流。
+
+核心设计理念：
+
+- **完全异步运行时** — 所有 Agent 通过 `asyncio` 并发执行
+- **模块化架构** — Model → Memory → Toolkit → Agent，层层组合
+- **生产就绪** — 内置 Agent Service、沙箱执行、可观测性
+
+### 关键概念速览
+
+| 概念 | 作用 |
+|------|------|
+| **Agent** | 智能体，接收消息、推理、返回响应 |
+| **Model** | LLM 后端封装（DashScope、OpenAI、Gemini 等） |
+| **Toolkit** | 工具函数集，Agent 可调用的功能集合 |
+| **Memory** | 记忆层，管理会话上下文和状态 |
+| **MsgHub** | 消息总线，协调多个 Agent 之间的通信 |
+
+## 环境准备
+
+### 系统要求
+
+- **Python 3.11+**（AgentScope 需要现代类型提示语法）
+- 验证版本：
+
+```bash
+python --version
+```
+
+### 推荐：虚拟环境
+
+强烈建议隔离依赖，避免版本冲突：
+
+```bash
+python -m venv agentscope-env
+source agentscope-env/bin/activate   # macOS / Linux
+# agentscope-env\Scripts\activate   # Windows
+```
+
+## 安装 AgentScope
+
+### 通过 PyPI 安装（最快）
+
+```bash
+pip install agentscope
+```
+
+验证安装：
+
+```bash
+python -c "import agentscope; print(agentscope.__version__)"
+```
+
+### 从源码安装（开发者模式）
+
+```bash
+git clone -b main https://github.com/agentscope-ai/agentscope.git
+cd agentscope
+uv pip install -e ".[dev]"
+```
+
+### 可选依赖
+
+根据需求安装额外功能：
+
+```bash
+# 所有功能（模型 API + 服务 + 存储）
+pip install "agentscope[full]"
+
+# 开发依赖（测试 + 文档工具）
+pip install "agentscope[dev]"
+```
+
+## 配置 API Key
+
+AgentScope 支持多个 LLM 后端。本指南以 DashScope 为例，运行任何脚本前设置 Key：
+
+```bash
+export DASHSCOPE_API_KEY="your-api-key-here"
+```
+
+Windows PowerShell：
+
+```powershell
+$env:DASHSCOPE_API_KEY = "your-api-key-here"
+```
+
+支持的提供商：
+
+| 提供商 | 包 | 类名 |
+|--------|-----|------|
+| DashScope（通义千问） | 内置 | `DashScopeChatModel` |
+| OpenAI | 内置 | `OpenAIChatModel` |
+| Google Gemini | `agentscope[gemini]` | `GeminiChatModel` |
+| Anthropic Claude | `agentscope[anthropic]` | `AnthropicChatModel` |
+| Ollama（本地离线） | `agentscope[ollama]` | `OllamaChatModel` |
+
+## 第一个 AI Agent
+
+让我们从零开始，构建最小化的完整多 Agent 应用。
+
+### 第一步：导入模块
+
+```python
+import asyncio
+import os
+
+from agentscope.agent import ReActAgent, UserAgent
+from agentscope.model import DashScopeChatModel
+from agentscope.memory import InMemoryMemory
+from agentscope.tool import Toolkit, execute_python_code
+```
+
+### 第二步：配置模型、工具箱、记忆
+
+```python
+# 配置语言模型
+model = DashScopeChatModel(
+    api_key=os.environ["DASHSCOPE_API_KEY"],
+    model_name="qwen-max",
+)
+
+# 工具箱并注册代码执行工具
+toolkit = Toolkit()
+toolkit.register_tool_function(execute_python_code)
+
+# 对话历史内存存储
+memory = InMemoryMemory()
+```
+
+### 第三步：初始化 Agent
+
+```python
+# AI 助手 Agent
+assistant = ReActAgent(
+    name="Friday",
+    model=model,
+    memory=memory,
+    toolkit=toolkit,
+    system_prompt=(
+        "你是一个乐于助人的编程助手。\n"
+        "当用户询问计算问题时，编写并运行 Python 代码回答。"
+    ),
+)
+
+# 用户代理（读取终端输入）
+user = UserAgent(name="User")
+```
+
+### 第四步：运行对话循环
+
+因为 AgentScope 是完全异步的，对话循环必须在 `async def` 中运行：
+
+```python
+async def main():
+    msg = None
+    while True:
+        # Agent 处理最新消息
+        msg = await assistant(msg)
+        print(f"\n🤖 {msg.get_text_content()}\n")
+        
+        # 用户输入下一条消息
+        msg = await user(msg)
+        if msg.get_text_content().strip().lower() in ("exit", "quit"):
+            break
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### 完整可运行示例
+
+```python
+import asyncio
+import os
+
+from agentscope.agent import ReActAgent, UserAgent
+from agentscope.model import DashScopeChatModel
+from agentscope.memory import InMemoryMemory
+from agentscope.tool import Toolkit, execute_python_code
+
+
+async def main():
+    # --- 配置 ---
+    model = DashScopeChatModel(
+        api_key=os.environ["DASHSCOPE_API_KEY"],
+        model_name="qwen-max",
+    )
+    memory = InMemoryMemory()
+
+    toolkit = Toolkit()
+    toolkit.register_tool_function(execute_python_code)
+
+    # --- Agent ---
+    assistant = ReActAgent(
+        name="Friday",
+        model=model,
+        memory=memory,
+        toolkit=toolkit,
+        system_prompt=(
+            "你是一个乐于助人的 AI 助手。\n"
+            "当用户询问计算问题时，编写并运行 Python 代码回答。"
+        ),
+    )
+    user = UserAgent(name="User")
+
+    # --- 对话循环 ---
+    msg = None
+    while True:
+        msg = await assistant(msg)
+        print(f"\n🤖 {msg.get_text_content()}\n")
+        msg = await user(msg)
+        if msg.get_text_content().strip().lower() in ("exit", "quit", "bye"):
+            print("\n👋 会话结束。")
+            break
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+运行：
+
+```bash
+python main.py
+```
+
+试试问 Friday：*"帮我算一下斐波那契数列前 10 项"*
+
+## 给 Agent 添加工具
+
+工具让 Agent 从"只会聊天"变成"能做事"。
+
+### 自定义工具的三要素
+
+每个工具函数需要三个部分：
+
+1. **清晰的函数签名**：参数名和类型告诉模型如何使用它
+2. **详细的 docstring**：这是模型唯一的功能描述来源
+3. **返回值**：文本或 `ToolResponse` 供模型理解结果
+
+### 示例：网页搜索工具
+
+```python
+import aiohttp
+from agentscope.tool import ToolResponse
+
+
+async def web_search(query: str, max_results: int = 5) -> ToolResponse:
+    """使用 Tavily 搜索并返回摘要。
+
+    Args:
+        query: 搜索查询字符串
+        max_results: 最大返回结果数，默认 5
+
+    Returns:
+        格式化搜索结果摘要
+    """
+    # 在这里使用你偏好的搜索 API
+    results = f"[搜索结果] 共找到 {max_results} 条关于 '{query}' 的结果..."
+    return ToolResponse(content=results)
+```
+
+### 注册工具
+
+```python
+toolkit = Toolkit()
+toolkit.register_tool_function(web_search)
+
+# 批量注册多个工具
+toolkit.register_tool_functions([web_search, sum_numbers])
+```
+
+### AgentScope 内置工具
+
+| 工具 | 功能 |
+|------|------|
+| `Bash()` | 执行 Shell 命令 |
+| `Grep(pattern)` | 正则文本搜索 |
+| `Glob(pattern)` | 文件名模式匹配 |
+| `Read(path)` | 读取文件内容 |
+| `Write(path, content)` | 写入文件 |
+| `Edit(path, old, new)` | 文件内文本替换 |
+| `execute_python_code(code)` | 动态执行 Python 代码 |
+
+## 多 Agent 协作
+
+### MsgHub：Agent 间消息总线
+
+`MsgHub` 管理一组注册为参与者的 Agent 的消息路由：
+
+```python
+import asyncio
+from agentscope.pipeline import MsgHub, sequential_pipeline
+from agentscope.message import Msg
+from agentscope.agent import ReActAgent
+from agentscope.model import DashScopeChatModel
+
+
+async def run_editorial_pipeline():
+    model = DashScopeChatModel(model_name="qwen-max", api_key="your-key")
+
+    planner = ReActAgent(
+        name="Planner",
+        model=model,
+        system_prompt="给定主题，输出简洁的 3 点大纲。",
+    )
+    writer = ReActAgent(
+        name="Writer",
+        model=model,
+        system_prompt="根据大纲扩写成结构化的正文段落。",
+    )
+    reviewer = ReActAgent(
+        name="Reviewer",
+        model=model,
+        system_prompt="审阅草稿并提供可操作的建议。",
+    )
+
+    seed = Msg(
+        name="Host",
+        content="主题：如何用 AgentScope 搭建 RAG 系统",
+        role="user",
+    )
+
+    async with MsgHub(participants=[planner, writer, reviewer]) as hub:
+        await hub.broadcast(seed)
+        result = await sequential_pipeline([planner, writer, reviewer])
+        print(result)
+
+
+asyncio.run(run_editorial_pipeline())
+```
+
+### 并行执行
+
+```python
+from agentscope.pipeline import multiagent_concurrent
+
+# 两位评审器同时对同一份草稿进行评审
+await multiagent_concurrent([style_reviewer, accuracy_reviewer])
+```
+
+### 条件分支路由
+
+```python
+# Classifier 运行后，根据输出进行分支
+classification = await classifier(seed)
+if "technical" in classification.get_text_content().lower():
+    await sequential_pipeline([tech_agent])
+else:
+    await sequential_pipeline([concept_agent])
+```
+
+## Human-in-the-Loop（人在回路）
+
+生产环境中的 Agent 通常需要人类监督：
+
+```python
+async def main():
+    model = DashScopeChatModel(
+        model_name="qwen-max",
+        api_key=os.environ["DASHSCOPE_API_KEY"],
+    )
+
+    user = UserAgent(name="User")
+    agent = ReActAgent(
+        name="CodeReviewer",
+        model=model,
+        system_prompt=(
+            "你是高级 Python 开发者。\n"
+            "审查用户提供的代码并提出改进建议。\n"
+            "每次给出建议后等待用户反馈再继续。"
+        ),
+    )
+
+    initial_msg = Msg(
+        name="User",
+        content=(
+            "请审查这个函数：\n\ndef add(a, b):\n    return a+b\n\n"
+            "提出改进建议。"
+        ),
+        role="user",
+    )
+
+    msg = initial_msg
+    while True:
+        msg = await agent(msg)
+        print(f"\n🤖 {msg.get_text_content()}\n")
+        msg = await user(msg)
+        if msg.get_text_content().strip().lower() in ("exit",):
+            break
+
+
+asyncio.run(main())
+```
+
+### 条件中断
+
+仅在 Agent 表示不确定时才请求人工干预：
+
+```python
+msg = await agent(msg)
+if "NEEDS_APPROVAL:" in msg.get_text_content():
+    msg = await user(msg)  # 暂停并等待用户输入
+```
+
+## 部署到生产环境
+
+### Docker 容器化
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+RUN useradd --create-home appuser
+USER appuser
+
+CMD ["python", "main.py"]
+```
+
+### Kubernetes 部署
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentscope-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: agentscope-app
+  template:
+    metadata:
+      labels:
+        app: agentscope-app
+    spec:
+      containers:
+      - name: agentscope-app
+        image: your-registry/agentscope-app:latest
+        env:
+        - name: DASHSCOPE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: agentscope-secrets
+              key: dashscope-api-key
+```
+
+## 常见问题 FAQ
+
+### Q: AgentScope 只支持 DashScope 吗？
+
+不是。任何兼容的提供商都能用，只需更换 Model 类：
+
+```python
+# OpenAI
+from agentscope.model import OpenAIChatModel
+model = OpenAIChatModel(api_key="sk-xxx", model="gpt-4o")
+
+# Gemini
+from agentscope.model import GeminiChatModel
+model = GeminiChatModel(api_key="xxx", model="gemini-pro")
+
+# Ollama（离线本地）
+from agentscope.model import OllamaChatModel
+model = OllamaChatModel(base_url="http://localhost:11434", model="qwen3")
+```
+
+### Q: 旧版 v1.0 代码还能用吗？
+
+v1.0 与 v2.x 不向后兼容：
+- ❌ `DialogAgent` / `DictDialogAgent` 已移除
+- ❌ YAML 配置文件被直接实例化取代
+- ✅ 所有功能均为全异步
+
+### Q: 为什么每次调用都要 `await`？
+
+AgentScope 2.x 原生完全异步。不使用 `await` 会得到协程对象而非实际响应。
+
+### Q: 如何扩展 AgentScope 技能系统？
+
+参见 [Skill System 文档](/building-blocks/skill)，了解创建可复用能力模块的方法。
+
+## 下一步学习
+
+掌握基础后，探索这些进阶主题：
+
+1. [自定义 Skill 系统](/building-blocks/skill) — 可复用的 Agent 能力模块
+2. [Agent Service 部署](/deploy/agent-service) — FastAPI + Web UI 部署
+3. [RAG 检索增强](/deploy/rag) — 知识库 + 向量检索
+4. [MCP 协议](/building-blocks/tool/mcp) — 连接外部 MCP 服务器
+5. [实时语音 Agent](/building-blocks/realtime/overview) — WebRTC 语音交互
+6. [权限与人机协同](/building-blocks/permission-system/overview) — 细粒度控制
+
+## 官方资源
+
+| 资源 | 链接 |
+|------|------|
+| 官方文档 | https://doc.agentscope.io/ |
+| GitHub 主仓库 | https://github.com/agentscope-ai/agentscope |
+| 示例仓库 | https://github.com/agentscope-ai/agentscope-samples |
+| 社区讨论 | https://github.com/agentscope-ai/agentscope/discussions |
+| Discord 频道 | https://discord.gg/eYMpfnkG8h |
