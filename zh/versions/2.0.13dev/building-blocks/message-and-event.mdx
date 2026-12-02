@@ -573,7 +573,7 @@ async for event in agent.reply_stream(user_msg):
 | `ToolResultTextDeltaEvent`     | 将文本追加到工具结果的输出                                                   |
 | `ToolResultDataDeltaEvent`     | 将二进制数据块追加到工具结果的输出                                               |
 | `ToolResultEndEvent`           | 设置工具结果的最终 `state`                                               |
-| `HintBlockEvent`               | 将 `HintBlock` 追加到 content（携带事件的 `hint` 与 `source`），从而持久化并可重放该提示 |
+| `HintBlockEvent`               | 追加携带事件 `hint` 和 `source` 的 `HintBlock`。块的 `created_at` 和 `finished_at` 均取自事件的 `created_at`。 |
 | `RequireUserConfirmEvent`      | 将对应工具调用的状态更新为 `ASKING`                                          |
 | `ExternalExecutionResultEvent` | 将 `ToolResultBlock` 追加到消息内容                                     |
 

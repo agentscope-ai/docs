@@ -579,7 +579,7 @@ The `append_event` method handles all event types:
 | `ToolResultTextDeltaEvent` | Appends text to the tool result's output |
 | `ToolResultDataDeltaEvent` | Appends a binary data block to the tool result's output |
 | `ToolResultEndEvent` | Sets the tool result's final `state` |
-| `HintBlockEvent` | Appends a `HintBlock` to content (carrying the event's `hint` and `source`) so the hint is persisted and replayable |
+| `HintBlockEvent` | Appends a `HintBlock` with the event's `hint` and `source`. Both the block's `created_at` and `finished_at` use the event's `created_at`. |
 | `RequireUserConfirmEvent` | Updates tool call states to `ASKING` |
 | `ExternalExecutionResultEvent` | Appends `ToolResultBlock`s to content |
 
