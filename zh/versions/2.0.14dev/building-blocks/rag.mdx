@@ -27,12 +27,14 @@ AgentScope 为每个模块提供了开箱即用的默认实现，全部基于基
 
 | 类             | 描述                                                                                                                                  | 支持文件类型                                                                                                                                                 |
 |---------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `TextParser`  | 文本数据解析器，整文件作为一个 `Section` 返回，由下游切块器切分                                                                                               | `text/plain`<br/>`text/markdown`<br/>`text/csv`<br/>`text/html`<br/>`text/x-rst`<br/>`application/json`<br/>`application/xml`<br/>`application/x-yaml` |
+| `TextParser`  | 文本数据解析器，整文件作为一个 `Section` 返回，由下游切块器切分                                                                                               | `text/plain`<br/>`text/markdown`<br/>`text/csv`<br/>`text/tab-separated-values`<br/>`text/html`<br/>`text/x-rst`<br/>`application/json`<br/>`application/xml`<br/>`application/x-yaml` |
 | `PDFParser`   | PDF 解析器，**每页一个 `Section`**，元信息中携带从 1 开始的页码 `page` 字段。                                                                  | `application/pdf`                                                                                                                                      |
 | `PPTParser`   | PowerPoint (`.pptx`) 解析器，按幻灯片顺序遍历形状：<br/>- 文本/表格合并为同一 `Section`，<br/>- 图片作为独立 `DataBlock` 读取。<br/>元信息中携带从 1 开始的幻灯片序号 `slide` 字段。 | `application/vnd.openxmlformats-officedocument.presentationml.presentation`                                                                            |
 | `WordParser` | Word（`.docx`）解析器，按文档元素顺序遍历：<br/>- 相邻段落（默认含表格）合并为同一文本 `Section`，<br/>- 内嵌图片作为独立 `DataBlock` 读取。 | `application/vnd.openxmlformats-officedocument.wordprocessingml.document` |
 | `ExcelParser` | Excel（`.xlsx` / `.xls`）解析器，按工作表顺序读取：<br/>- 每张表的内容渲染为 Markdown 或 JSON 文本，<br/>- 内嵌图片（`include_image=True` 时）作为独立 `DataBlock` 读取。<br/>`separate_sheet=True` 时元信息携带 `sheet` 字段。 | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel` |
 | `ImageParser` | 图片解析器，将整张图片读取为一个 `Section`                                                              | `image/png`<br/>`image/jpeg`<br/>`image/gif`<br/>`image/bmp`<br/>`image/webp`                                                                          |
+
+`TextParser` 支持媒体类型为 `text/tab-separated-values` 的 `.tsv` 文件。与 CSV 一样，TSV 按文本读取，保留制表符、空单元格和换行符，供下游切块器处理。
 
 <Tip>
 PDF、PPT、Word、Excel 解析依赖额外的第三方库，可以通过 `pip install agentscope[rag]` 一次性安装。
@@ -352,8 +354,9 @@ AgentScope 的 RAG 原生支持多模态数据的入库与检索，关键在于�
   ```python
   >>> from agentscope.rag import TextParser, ImageParser
   >>> TextParser.supported_media_types
-  ['text/plain', 'text/markdown', 'text/csv', 'text/html', 'text/x-rst',
-   'application/json', 'application/xml', 'application/x-yaml']
+  ['text/plain', 'text/markdown', 'text/csv', 'text/tab-separated-values',
+   'text/html', 'text/x-rst', 'application/json', 'application/xml',
+   'text/xml', 'application/yaml', 'application/x-yaml']
   >>> ImageParser.supported_media_types
   ['image/png', 'image/jpeg', 'image/gif', 'image/bmp', 'image/webp']
   ```
