@@ -27,12 +27,14 @@ AgentScope ships out-of-the-box default implementations for every module, all in
 
 | Class | Description | Supported File Types |
 |---------------|---|-------------------------------------------------------------------------------------------------------------|
-| `TextParser` | Text parser: the entire file is returned as a single `Section` and split downstream by a chunker | `text/plain`<br/>`text/markdown`<br/>`text/csv`<br/>`text/html`<br/>`text/x-rst`<br/>`application/json`<br/>`application/xml`<br/>`application/x-yaml` |
+| `TextParser` | Text parser: the entire file is returned as a single `Section` and split downstream by a chunker | `text/plain`<br/>`text/markdown`<br/>`text/csv`<br/>`text/tab-separated-values`<br/>`text/html`<br/>`text/x-rst`<br/>`application/json`<br/>`application/xml`<br/>`application/x-yaml` |
 | `PDFParser` | PDF parser, **one `Section` per page**; the metadata carries a `page` field that starts at 1. | `application/pdf` |
 | `PPTParser` | PowerPoint (`.pptx`) parser, walks slides in order:<br/>- text/tables are merged into the same `Section`,<br/>- images are read as standalone `DataBlock`s.<br/>The metadata carries a `slide` field that starts at 1. | `application/vnd.openxmlformats-officedocument.presentationml.presentation` |
 | `WordParser` | Word (`.docx`) parser, walks the document element by element:<br/>- adjacent paragraphs (and, by default, tables) are merged into the same text `Section`,<br/>- embedded images are read as standalone `DataBlock`s. | `application/vnd.openxmlformats-officedocument.wordprocessingml.document` |
 | `ExcelParser` | Excel (`.xlsx` / `.xls`) parser, reads the workbook sheet by sheet:<br/>- each sheet's table is rendered as Markdown or JSON text,<br/>- embedded images (with `include_image=True`) are read as standalone `DataBlock`s.<br/>With `separate_sheet=True` the metadata carries a `sheet` field. | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel` |
 | `ImageParser` | Image parser, reads the entire image as a single `Section` | `image/png`<br/>`image/jpeg`<br/>`image/gif`<br/>`image/bmp`<br/>`image/webp` |
+
+`TextParser` accepts `.tsv` uploads as `text/tab-separated-values`. Like CSV, TSV is read as text: tabs, empty cells, and line breaks are preserved for downstream chunking.
 
 <Tip>
 The PDF, PPT, Word, and Excel parsers depend on additional third-party libraries; install them in one shot with `pip install agentscope[rag]`.
@@ -352,8 +354,9 @@ AgentScope's RAG natively supports the ingestion and retrieval of multimodal dat
   ```python
   >>> from agentscope.rag import TextParser, ImageParser
   >>> TextParser.supported_media_types
-  ['text/plain', 'text/markdown', 'text/csv', 'text/html', 'text/x-rst',
-   'application/json', 'application/xml', 'application/x-yaml']
+  ['text/plain', 'text/markdown', 'text/csv', 'text/tab-separated-values',
+   'text/html', 'text/x-rst', 'application/json', 'application/xml',
+   'text/xml', 'application/yaml', 'application/x-yaml']
   >>> ImageParser.supported_media_types
   ['image/png', 'image/jpeg', 'image/gif', 'image/bmp', 'image/webp']
   ```
