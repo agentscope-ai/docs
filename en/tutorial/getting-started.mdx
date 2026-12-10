@@ -1,0 +1,523 @@
+---
+title: Getting Started with AgentScope
+description: Your first step into AgentScope — build your first multi-agent app from scratch.
+---
+
+# Getting Started with AgentScope
+
+This guide walks you through everything from installation to building a working multi-agent application with AgentScope.
+
+:::note
+AgentScope 2.x is fully asynchronous. All agent calls must use `await` inside `async def` functions.
+:::
+
+## What is AgentScope?
+
+AgentScope is an open-source Python framework designed for building **multi-agent applications** — where multiple AI agents collaborate, communicate, and solve complex tasks together.
+
+Key design goals:
+
+- **Fully async runtime** — all agents run concurrently via `asyncio`
+- **Composable blocks** — Model → Memory → Toolkit → Agent
+- **Production-ready** — built-in Agent Service, Sandbox execution, observability
+
+### Core Concepts
+
+| Concept | Purpose |
+|---------|---------|
+| **Agent** | Intelligent actor that receives messages, reasons, and responds |
+| **Model** | LLM backend wrapper (DashScope, OpenAI, Gemini, etc.) |
+| **Toolkit** | Collection of tool functions the agent can invoke |
+| **Memory** | Conversation history and state management |
+| **MsgHub** | Message bus for coordinating multiple agents |
+
+## Environment Setup
+
+### Prerequisites
+
+- **Python 3.11+** (AgentScope requires modern type hints)
+- Verify your version:
+
+```bash
+python --version
+```
+
+### Recommended: Virtual Environment
+
+Isolate dependencies to avoid conflicts:
+
+```bash
+python -m venv agentscope-env
+source agentscope-env/bin/activate   # macOS / Linux
+# agentscope-env\Scripts\activate   # Windows
+```
+
+## Installation
+
+### Via PyPI (Fastest)
+
+```bash
+pip install agentscope
+```
+
+Verify:
+
+```bash
+python -c "import agentscope; print(agentscope.__version__)"
+```
+
+### From Source (Developer Mode)
+
+```bash
+git clone -b main https://github.com/agentscope-ai/agentscope.git
+cd agentscope
+uv pip install -e ".[dev]"
+```
+
+### Optional Dependencies
+
+```bash
+# All features (models + service + storage)
+pip install "agentscope[full]"
+
+# Development dependencies (testing + docs tools)
+pip install "agentscope[dev]"
+```
+
+## Configure API Key
+
+AgentScope supports multiple model backends. This guide uses DashScope. Set your key before running any scripts:
+
+```bash
+export DASHSCOPE_API_KEY="your-api-key-here"
+```
+
+Windows PowerShell:
+
+```powershell
+$env:DASHSCOPE_API_KEY = "your-api-key-here"
+```
+
+Supported providers:
+
+| Provider | Package | Class |
+|----------|---------|-------|
+| DashScope | Built-in | `DashScopeChatModel` |
+| OpenAI | Built-in | `OpenAIChatModel` |
+| Google Gemini | `agentscope[gemini]` | `GeminiChatModel` |
+| Anthropic Claude | `agentscope[anthropic]` | `AnthropicChatModel` |
+| Ollama (local) | `agentscope[ollama]` | `OllamaChatModel` |
+
+## Your First AI Agent
+
+Let's build the minimal working multi-agent application.
+
+### Step 1: Imports
+
+```python
+import asyncio
+import os
+
+from agentscope.agent import ReActAgent, UserAgent
+from agentscope.model import DashScopeChatModel
+from agentscope.memory import InMemoryMemory
+from agentscope.tool import Toolkit, execute_python_code
+```
+
+### Step 2: Configure Model, Toolkit, Memory
+
+```python
+# Model
+model = DashScopeChatModel(
+    api_key=os.environ["DASHSCOPE_API_KEY"],
+    model_name="qwen-max",
+)
+
+# Toolkit with code execution tool
+toolkit = Toolkit()
+toolkit.register_tool_function(execute_python_code)
+
+# In-memory conversation storage
+memory = InMemoryMemory()
+```
+
+### Step 3: Initialize Agents
+
+```python
+# AI assistant agent
+assistant = ReActAgent(
+    name="Friday",
+    model=model,
+    memory=memory,
+    toolkit=toolkit,
+    system_prompt=(
+        "You are a helpful coding assistant.\n"
+        "When asked to compute something, write and run Python code."
+    ),
+)
+
+# Human proxy (reads terminal input)
+user = UserAgent(name="User")
+```
+
+### Step 4: Run the Conversation Loop
+
+Because AgentScope is fully asynchronous, the loop must run inside an `async def`:
+
+```python
+async def main():
+    msg = None
+    while True:
+        # Agent processes the latest message
+        msg = await assistant(msg)
+        print(f"\n🤖 {msg.get_text_content()}\n")
+        
+        # User provides next input
+        msg = await user(msg)
+        if msg.get_text_content().strip().lower() in ("exit", "quit"):
+            break
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### Full Working Example
+
+```python
+import asyncio
+import os
+
+from agentscope.agent import ReActAgent, UserAgent
+from agentscope.model import DashScopeChatModel
+from agentscope.memory import InMemoryMemory
+from agentscope.tool import Toolkit, execute_python_code
+
+
+async def main():
+    # --- Setup ---
+    model = DashScopeChatModel(
+        api_key=os.environ["DASHSCOPE_API_KEY"],
+        model_name="qwen-max",
+    )
+    memory = InMemoryMemory()
+
+    toolkit = Toolkit()
+    toolkit.register_tool_function(execute_python_code)
+
+    # --- Agents ---
+    assistant = ReActAgent(
+        name="Friday",
+        model=model,
+        memory=memory,
+        toolkit=toolkit,
+        system_prompt=(
+            "You are a helpful AI assistant.\n"
+            "When asked about calculations, write and run Python code."
+        ),
+    )
+    user = UserAgent(name="User")
+
+    # --- Conversation loop ---
+    msg = None
+    while True:
+        msg = await assistant(msg)
+        print(f"\n🤖 {msg.get_text_content()}\n")
+        msg = await user(msg)
+        if msg.get_text_content().strip().lower() in ("exit", "quit", "bye"):
+            print("\n👋 Session ended.")
+            break
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+Run with:
+
+```bash
+python main.py
+```
+
+Try asking Friday: *"Calculate the first 10 Fibonacci numbers"*
+
+## Adding Custom Tools
+
+Tools turn your agent from chat-only into action-taking.
+
+### Anatomy of a Tool Function
+
+Every tool needs three things:
+
+1. **Clear function signature**: Parameter names and types tell the model how to use it
+2. **Detailed docstring**: The model's only description of what the tool does
+3. **Return value**: Text or `ToolResponse` for the model to consume
+
+### Example: Web Search Tool
+
+```python
+import aiohttp
+from agentscope.tool import ToolResponse
+
+
+async def web_search(query: str, max_results: int = 5) -> ToolResponse:
+    """Search the web using Tavily and return a summary.
+
+    Args:
+        query: The search query string.
+        max_results: Maximum results to return (default 5).
+
+    Returns:
+        Formatted summary of search results.
+    """
+    # Use your preferred search API here
+    results = f"[Search Results] Found {max_results} results for '{query}'..."
+    return ToolResponse(content=results)
+```
+
+### Registering Tools
+
+```python
+toolkit = Toolkit()
+toolkit.register_tool_function(web_search)
+
+# Multiple tools at once
+toolkit.register_tool_functions([web_search, sum_numbers])
+```
+
+### AgentScope Built-in Tools
+
+| Tool | Purpose |
+|------|---------|
+| `Bash()` | Execute shell commands |
+| `Grep(pattern)` | Regex text search |
+| `Glob(pattern)` | File pattern matching |
+| `Read(path)` | Read file content |
+| `Write(path, content)` | Write file content |
+| `Edit(path, old, new)` | Replace text in file |
+| `execute_python_code(code)` | Run Python code dynamically |
+
+## Multi-Agent Collaboration
+
+### MsgHub: The Message Bus
+
+`MsgHub` manages routing between multiple agents registered as participants:
+
+```python
+import asyncio
+from agentscope.pipeline import MsgHub, sequential_pipeline
+from agentscope.message import Msg
+from agentscope.agent import ReActAgent
+from agentscope.model import DashScopeChatModel
+
+
+async def run_editorial_pipeline():
+    model = DashScopeChatModel(model_name="qwen-max", api_key="your-key")
+
+    planner = ReActAgent(
+        name="Planner",
+        model=model,
+        system_prompt="Given a topic, output a concise 3-point outline.",
+    )
+    writer = ReActAgent(
+        name="Writer",
+        model=model,
+        system_prompt="Expand the given outline into well-structured prose.",
+    )
+    reviewer = ReActAgent(
+        name="Reviewer",
+        model=model,
+        system_prompt="Review the draft and provide actionable feedback.",
+    )
+
+    seed = Msg(
+        name="Host",
+        content="Topic: How to build a RAG pipeline with AgentScope",
+        role="user",
+    )
+
+    async with MsgHub(participants=[planner, writer, reviewer]) as hub:
+        await hub.broadcast(seed)
+        result = await sequential_pipeline([planner, writer, reviewer])
+        print(result)
+
+
+asyncio.run(run_editorial_pipeline())
+```
+
+### Parallel Execution
+
+```python
+from agentscope.pipeline import multiagent_concurrent
+
+# Two reviewers work simultaneously on the same draft
+await multiagent_concurrent([style_reviewer, accuracy_reviewer])
+```
+
+### Conditional Routing
+
+```python
+# After classifier runs, branch based on output
+classification = await classifier(seed)
+if "technical" in classification.get_text_content().lower():
+    await sequential_pipeline([tech_agent])
+else:
+    await sequential_pipeline([concept_agent])
+```
+
+## Human-in-the-Loop (HITL)
+
+Agents in production need human oversight:
+
+```python
+async def main():
+    model = DashScopeChatModel(
+        model_name="qwen-max",
+        api_key=os.environ["DASHSCOPE_API_KEY"],
+    )
+
+    user = UserAgent(name="User")
+    agent = ReActAgent(
+        name="CodeReviewer",
+        model=model,
+        system_prompt=(
+            "You are a senior Python developer.\n"
+            "Review code provided by users and suggest improvements.\n"
+            "Wait for user feedback after each suggestion."
+        ),
+    )
+
+    initial_msg = Msg(
+        name="User",
+        content=(
+            "Please review:\n\ndef add(a, b):\n    return a+b\n\n"
+            "suggest improvements."
+        ),
+        role="user",
+    )
+
+    msg = initial_msg
+    while True:
+        msg = await agent(msg)
+        print(f"\n🤖 {msg.get_text_content()}\n")
+        msg = await user(msg)
+        if msg.get_text_content().strip().lower() in ("exit",):
+            break
+
+
+asyncio.run(main())
+```
+
+### Conditional Interruption
+
+Only interrupt when the agent signals uncertainty:
+
+```python
+msg = await agent(msg)
+if "NEEDS_APPROVAL:" in msg.get_text_content():
+    msg = await user(msg)  # Interrupt for human input
+```
+
+## Deployment
+
+### Docker Containerization
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+RUN useradd --create-home appuser
+USER appuser
+
+CMD ["python", "main.py"]
+```
+
+### Kubernetes Deployment
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentscope-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: agentscope-app
+  template:
+    metadata:
+      labels:
+        app: agentscope-app
+    spec:
+      containers:
+      - name: agentscope-app
+        image: your-registry/agentscope-app:latest
+        env:
+        - name: DASHSCOPE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: agentscope-secrets
+              key: dashscope-api-key
+```
+
+## FAQ
+
+### Q: Does AgentScope only support DashScope?
+
+No. Any compatible provider works. Just swap the Model class:
+
+```python
+# OpenAI
+from agentscope.model import OpenAIChatModel
+model = OpenAIChatModel(api_key="sk-xxx", model="gpt-4o")
+
+# Gemini
+from agentscope.model import GeminiChatModel
+model = GeminiChatModel(api_key="xxx", model="gemini-pro")
+
+# Ollama (offline)
+from agentscope.model import OllamaChatModel
+model = OllamaChatModel(base_url="http://localhost:11434", model="qwen3")
+```
+
+### Q: Can I still use v1.0 code?
+
+v1.0 is not backward-compatible with v2.x:
+- ❌ `DialogAgent` / `DictDialogAgent` removed
+- ❌ YAML config files replaced by direct instantiation
+- ✅ Everything is fully async
+
+### Q: Why do I need `await`?
+
+AgentScope 2.x is fully async-native. Without `await`, you get a coroutine object instead of a response.
+
+### Q: How do I extend AgentScope with custom skills?
+
+See the [Skill System documentation](/building-blocks/skill) for creating composable capability modules.
+
+## Next Steps
+
+After mastering the basics, explore:
+
+1. [Custom Skill System](/building-blocks/skill) — Reusable agent capability modules
+2. [Agent Service Deployment](/deploy/agent-service) — FastAPI + Web UI deployment
+3. [RAG Retrieval Enhancement](/deploy/rag) — Knowledge base + vector retrieval
+4. [MCP Protocol](/building-blocks/tool/mcp) — Connect external MCP servers
+5. [Realtime Voice Agent](/building-blocks/realtime/overview) — WebRTC voice interaction
+6. [Permission & HITL](/building-blocks/permission-system/overview) — Fine-grained controls
+
+## Resources
+
+| Resource | Link |
+|----------|------|
+| Official Documentation | https://doc.agentscope.io/ |
+| GitHub Main Repo | https://github.com/agentscope-ai/agentscope |
+| Examples Repository | https://github.com/agentscope-ai/agentscope-samples |
+| Community Discussions | https://github.com/agentscope-ai/agentscope/discussions |
+| Discord | https://discord.gg/eYMpfnkG8h |

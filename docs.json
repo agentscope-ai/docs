@@ -29,6 +29,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.14dev/building-blocks/message-and-event",
@@ -313,6 +320,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.12/building-blocks/message-and-event",
@@ -451,6 +465,13 @@
                       "en/versions/2.0.11/index",
                       "en/versions/2.0.11/quickstart",
                       "en/versions/2.0.11/release-notes"
+                    ]
+                  },
+                  {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
                     ]
                   },
                   {
@@ -595,6 +616,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.10/building-blocks/message-and-event",
@@ -732,6 +760,13 @@
                       "en/versions/2.0.9/index",
                       "en/versions/2.0.9/quickstart",
                       "en/versions/2.0.9/release-notes"
+                    ]
+                  },
+                  {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
                     ]
                   },
                   {
@@ -875,6 +910,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.8/building-blocks/message-and-event",
@@ -1012,6 +1054,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.7/building-blocks/message-and-event",
@@ -1131,6 +1180,13 @@
                       "en/versions/2.0.6/index",
                       "en/versions/2.0.6/quickstart",
                       "en/versions/2.0.6/release-notes"
+                    ]
+                  },
+                  {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
                     ]
                   },
                   {
@@ -1254,6 +1310,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.5/building-blocks/message-and-event",
@@ -1354,6 +1417,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.4/building-blocks/message-and-event",
@@ -1399,6 +1469,13 @@
                       "en/versions/2.0.3/index",
                       "en/versions/2.0.3/quickstart",
                       "en/versions/2.0.3/release-notes"
+                    ]
+                  },
+                  {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
                     ]
                   },
                   {
@@ -1450,6 +1527,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Building Blocks",
                     "pages": [
                       "en/versions/2.0.2/building-blocks/message-and-event",
@@ -1489,6 +1573,13 @@
                     "pages": [
                       "en/versions/1.0.21/index",
                       "en/versions/1.0.21/quickstart"
+                    ]
+                  },
+                  {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
                     ]
                   },
                   {
@@ -1584,6 +1675,13 @@
                     ]
                   },
                   {
+                    "group": "Tutorial",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
                     "group": "Integration",
                     "pages": [
                       "en/reme/latest/integration/overview",
@@ -1616,7 +1714,7 @@
                 "version": "2.0.14dev",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.14dev/index",
                       "zh/versions/2.0.14dev/quickstart",
@@ -1624,11 +1722,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.14dev/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/agent/overview",
                           "zh/versions/2.0.14dev/building-blocks/agent/configure-agent",
@@ -1638,7 +1743,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/model/overview",
                           "zh/versions/2.0.14dev/building-blocks/model/llm",
@@ -1648,7 +1753,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/context/overview",
                           "zh/versions/2.0.14dev/building-blocks/context/environment-awareness",
@@ -1657,7 +1762,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/tool/overview",
                           "zh/versions/2.0.14dev/building-blocks/tool/python-tool",
@@ -1668,7 +1773,7 @@
                       },
                       "zh/versions/2.0.14dev/building-blocks/plan",
                       {
-                        "group": "流水线",
+                        "group": "\u6d41\u6c34\u7ebf",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/pipeline/overview",
@@ -1678,7 +1783,7 @@
                       },
                       "zh/versions/2.0.14dev/building-blocks/sop",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/permission-system/overview",
                           "zh/versions/2.0.14dev/building-blocks/permission-system/permission-mode",
@@ -1690,7 +1795,7 @@
                       "zh/versions/2.0.14dev/building-blocks/rag",
                       "zh/versions/2.0.14dev/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/workspace/overview",
                           "zh/versions/2.0.14dev/building-blocks/workspace/run-workspace",
@@ -1699,7 +1804,7 @@
                         ]
                       },
                       {
-                        "group": "实时语音智能体",
+                        "group": "\u5b9e\u65f6\u8bed\u97f3\u667a\u80fd\u4f53",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/realtime/overview",
@@ -1711,7 +1816,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.14dev/deploy/agent-service",
                       "zh/versions/2.0.14dev/deploy/agent-team",
@@ -1720,7 +1825,7 @@
                       "zh/versions/2.0.14dev/deploy/rag",
                       "zh/versions/2.0.14dev/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "pages": [
                           "zh/versions/2.0.14dev/deploy/hub/overview",
                           "zh/versions/2.0.14dev/deploy/hub/mcp-hub",
@@ -1728,7 +1833,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "pages": [
                           "zh/versions/2.0.14dev/deploy/channel/overview",
                           "zh/versions/2.0.14dev/deploy/channel/routing",
@@ -1745,7 +1850,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.14dev/others/faq",
                       "zh/versions/2.0.14dev/others/change-log"
@@ -1900,7 +2005,7 @@
                 "version": "2.0.12",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.12/index",
                       "zh/versions/2.0.12/quickstart",
@@ -1908,11 +2013,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.12/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/agent/overview",
                           "zh/versions/2.0.12/building-blocks/agent/configure-agent",
@@ -1922,7 +2034,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/model/overview",
                           "zh/versions/2.0.12/building-blocks/model/llm",
@@ -1932,7 +2044,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/context/overview",
                           "zh/versions/2.0.12/building-blocks/context/environment-awareness",
@@ -1941,7 +2053,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/tool/overview",
                           "zh/versions/2.0.12/building-blocks/tool/python-tool",
@@ -1952,7 +2064,7 @@
                       },
                       "zh/versions/2.0.12/building-blocks/plan",
                       {
-                        "group": "流水线",
+                        "group": "\u6d41\u6c34\u7ebf",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/pipeline/overview",
@@ -1962,7 +2074,7 @@
                       },
                       "zh/versions/2.0.12/building-blocks/sop",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/permission-system/overview",
                           "zh/versions/2.0.12/building-blocks/permission-system/permission-mode",
@@ -1974,7 +2086,7 @@
                       "zh/versions/2.0.12/building-blocks/rag",
                       "zh/versions/2.0.12/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/workspace/overview",
                           "zh/versions/2.0.12/building-blocks/workspace/run-workspace",
@@ -1983,7 +2095,7 @@
                         ]
                       },
                       {
-                        "group": "实时语音智能体",
+                        "group": "\u5b9e\u65f6\u8bed\u97f3\u667a\u80fd\u4f53",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.12/building-blocks/realtime/overview",
@@ -1995,7 +2107,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.12/deploy/agent-service",
                       "zh/versions/2.0.12/deploy/agent-team",
@@ -2004,7 +2116,7 @@
                       "zh/versions/2.0.12/deploy/rag",
                       "zh/versions/2.0.12/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "pages": [
                           "zh/versions/2.0.12/deploy/hub/overview",
                           "zh/versions/2.0.12/deploy/hub/mcp-hub",
@@ -2012,7 +2124,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "pages": [
                           "zh/versions/2.0.12/deploy/channel/overview",
                           "zh/versions/2.0.12/deploy/channel/routing",
@@ -2029,7 +2141,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.12/others/faq",
                       "zh/versions/2.0.12/others/change-log"
@@ -2041,7 +2153,7 @@
                 "version": "2.0.11",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.11/index",
                       "zh/versions/2.0.11/quickstart",
@@ -2049,11 +2161,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.11/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/agent/overview",
                           "zh/versions/2.0.11/building-blocks/agent/configure-agent",
@@ -2063,7 +2182,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/model/overview",
                           "zh/versions/2.0.11/building-blocks/model/llm",
@@ -2073,7 +2192,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/context/overview",
                           "zh/versions/2.0.11/building-blocks/context/environment-awareness",
@@ -2082,7 +2201,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/tool/overview",
                           "zh/versions/2.0.11/building-blocks/tool/python-tool",
@@ -2093,7 +2212,7 @@
                       },
                       "zh/versions/2.0.11/building-blocks/plan",
                       {
-                        "group": "流水线",
+                        "group": "\u6d41\u6c34\u7ebf",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/pipeline/overview",
@@ -2103,7 +2222,7 @@
                       },
                       "zh/versions/2.0.11/building-blocks/sop",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/permission-system/overview",
                           "zh/versions/2.0.11/building-blocks/permission-system/permission-mode",
@@ -2115,7 +2234,7 @@
                       "zh/versions/2.0.11/building-blocks/rag",
                       "zh/versions/2.0.11/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/workspace/overview",
                           "zh/versions/2.0.11/building-blocks/workspace/run-workspace",
@@ -2124,7 +2243,7 @@
                         ]
                       },
                       {
-                        "group": "实时语音智能体",
+                        "group": "\u5b9e\u65f6\u8bed\u97f3\u667a\u80fd\u4f53",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.11/building-blocks/realtime/overview",
@@ -2136,7 +2255,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.11/deploy/agent-service",
                       "zh/versions/2.0.11/deploy/agent-team",
@@ -2145,7 +2264,7 @@
                       "zh/versions/2.0.11/deploy/rag",
                       "zh/versions/2.0.11/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "pages": [
                           "zh/versions/2.0.11/deploy/hub/overview",
                           "zh/versions/2.0.11/deploy/hub/mcp-hub",
@@ -2153,7 +2272,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "pages": [
                           "zh/versions/2.0.11/deploy/channel/overview",
                           "zh/versions/2.0.11/deploy/channel/routing",
@@ -2170,7 +2289,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.11/others/faq",
                       "zh/versions/2.0.11/others/change-log"
@@ -2182,7 +2301,7 @@
                 "version": "2.0.10",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.10/index",
                       "zh/versions/2.0.10/quickstart",
@@ -2190,11 +2309,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.10/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/agent/overview",
                           "zh/versions/2.0.10/building-blocks/agent/configure-agent",
@@ -2204,7 +2330,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/model/overview",
                           "zh/versions/2.0.10/building-blocks/model/llm",
@@ -2213,7 +2339,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/context/overview",
                           "zh/versions/2.0.10/building-blocks/context/environment-awareness",
@@ -2222,7 +2348,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/tool/overview",
                           "zh/versions/2.0.10/building-blocks/tool/python-tool",
@@ -2233,7 +2359,7 @@
                       },
                       "zh/versions/2.0.10/building-blocks/plan",
                       {
-                        "group": "流水线",
+                        "group": "\u6d41\u6c34\u7ebf",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/pipeline/overview",
@@ -2243,7 +2369,7 @@
                       },
                       "zh/versions/2.0.10/building-blocks/sop",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/permission-system/overview",
                           "zh/versions/2.0.10/building-blocks/permission-system/permission-mode",
@@ -2255,7 +2381,7 @@
                       "zh/versions/2.0.10/building-blocks/rag",
                       "zh/versions/2.0.10/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/workspace/overview",
                           "zh/versions/2.0.10/building-blocks/workspace/run-workspace",
@@ -2264,7 +2390,7 @@
                         ]
                       },
                       {
-                        "group": "实时语音智能体",
+                        "group": "\u5b9e\u65f6\u8bed\u97f3\u667a\u80fd\u4f53",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.10/building-blocks/realtime/overview",
@@ -2276,7 +2402,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.10/deploy/agent-service",
                       "zh/versions/2.0.10/deploy/agent-team",
@@ -2285,7 +2411,7 @@
                       "zh/versions/2.0.10/deploy/rag",
                       "zh/versions/2.0.10/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "pages": [
                           "zh/versions/2.0.10/deploy/hub/overview",
                           "zh/versions/2.0.10/deploy/hub/mcp-hub",
@@ -2293,7 +2419,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "pages": [
                           "zh/versions/2.0.10/deploy/channel/overview",
                           "zh/versions/2.0.10/deploy/channel/routing",
@@ -2310,7 +2436,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.10/others/faq",
                       "zh/versions/2.0.10/others/change-log"
@@ -2322,7 +2448,7 @@
                 "version": "2.0.9",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.9/index",
                       "zh/versions/2.0.9/quickstart",
@@ -2330,11 +2456,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.9/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/agent/overview",
                           "zh/versions/2.0.9/building-blocks/agent/configure-agent",
@@ -2344,7 +2477,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/model/overview",
                           "zh/versions/2.0.9/building-blocks/model/llm",
@@ -2353,7 +2486,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/context/overview",
                           "zh/versions/2.0.9/building-blocks/context/environment-awareness",
@@ -2362,7 +2495,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/tool/overview",
                           "zh/versions/2.0.9/building-blocks/tool/python-tool",
@@ -2373,7 +2506,7 @@
                       },
                       "zh/versions/2.0.9/building-blocks/plan",
                       {
-                        "group": "流水线",
+                        "group": "\u6d41\u6c34\u7ebf",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/pipeline/overview",
@@ -2383,7 +2516,7 @@
                       },
                       "zh/versions/2.0.9/building-blocks/sop",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/permission-system/overview",
                           "zh/versions/2.0.9/building-blocks/permission-system/permission-mode",
@@ -2395,7 +2528,7 @@
                       "zh/versions/2.0.9/building-blocks/rag",
                       "zh/versions/2.0.9/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/workspace/overview",
                           "zh/versions/2.0.9/building-blocks/workspace/run-workspace",
@@ -2404,7 +2537,7 @@
                         ]
                       },
                       {
-                        "group": "实时语音智能体",
+                        "group": "\u5b9e\u65f6\u8bed\u97f3\u667a\u80fd\u4f53",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.9/building-blocks/realtime/overview",
@@ -2416,7 +2549,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.9/deploy/agent-service",
                       "zh/versions/2.0.9/deploy/agent-team",
@@ -2425,7 +2558,7 @@
                       "zh/versions/2.0.9/deploy/rag",
                       "zh/versions/2.0.9/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "pages": [
                           "zh/versions/2.0.9/deploy/hub/overview",
                           "zh/versions/2.0.9/deploy/hub/mcp-hub",
@@ -2433,7 +2566,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "pages": [
                           "zh/versions/2.0.9/deploy/channel/overview",
                           "zh/versions/2.0.9/deploy/channel/routing",
@@ -2450,7 +2583,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.9/others/faq",
                       "zh/versions/2.0.9/others/change-log"
@@ -2462,7 +2595,7 @@
                 "version": "2.0.8",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.8/index",
                       "zh/versions/2.0.8/quickstart",
@@ -2470,11 +2603,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.8/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/agent/overview",
                           "zh/versions/2.0.8/building-blocks/agent/configure-agent",
@@ -2484,7 +2624,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/model/overview",
                           "zh/versions/2.0.8/building-blocks/model/llm",
@@ -2493,7 +2633,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/context/overview",
                           "zh/versions/2.0.8/building-blocks/context/environment-awareness",
@@ -2502,7 +2642,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/tool/overview",
                           "zh/versions/2.0.8/building-blocks/tool/python-tool",
@@ -2513,7 +2653,7 @@
                       },
                       "zh/versions/2.0.8/building-blocks/plan",
                       {
-                        "group": "流水线",
+                        "group": "\u6d41\u6c34\u7ebf",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/pipeline/overview",
@@ -2521,7 +2661,7 @@
                         ]
                       },
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/permission-system/overview",
                           "zh/versions/2.0.8/building-blocks/permission-system/permission-mode",
@@ -2533,7 +2673,7 @@
                       "zh/versions/2.0.8/building-blocks/rag",
                       "zh/versions/2.0.8/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/workspace/overview",
                           "zh/versions/2.0.8/building-blocks/workspace/run-workspace",
@@ -2542,7 +2682,7 @@
                         ]
                       },
                       {
-                        "group": "实时语音智能体",
+                        "group": "\u5b9e\u65f6\u8bed\u97f3\u667a\u80fd\u4f53",
                         "tag": "EXP",
                         "pages": [
                           "zh/versions/2.0.8/building-blocks/realtime/overview",
@@ -2554,7 +2694,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.8/deploy/agent-service",
                       "zh/versions/2.0.8/deploy/agent-team",
@@ -2562,7 +2702,7 @@
                       "zh/versions/2.0.8/deploy/rag",
                       "zh/versions/2.0.8/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "pages": [
                           "zh/versions/2.0.8/deploy/hub/overview",
                           "zh/versions/2.0.8/deploy/hub/mcp-hub",
@@ -2570,7 +2710,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "pages": [
                           "zh/versions/2.0.8/deploy/channel/overview",
                           "zh/versions/2.0.8/deploy/channel/routing",
@@ -2587,7 +2727,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.8/others/faq",
                       "zh/versions/2.0.8/others/change-log"
@@ -2599,7 +2739,7 @@
                 "version": "2.0.7",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.7/index",
                       "zh/versions/2.0.7/quickstart",
@@ -2607,11 +2747,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.7/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.7/building-blocks/agent/overview",
                           "zh/versions/2.0.7/building-blocks/agent/configure-agent",
@@ -2621,7 +2768,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.7/building-blocks/model/overview",
                           "zh/versions/2.0.7/building-blocks/model/llm",
@@ -2630,7 +2777,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.7/building-blocks/context/overview",
                           "zh/versions/2.0.7/building-blocks/context/environment-awareness",
@@ -2639,7 +2786,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.7/building-blocks/tool/overview",
                           "zh/versions/2.0.7/building-blocks/tool/python-tool",
@@ -2650,7 +2797,7 @@
                       },
                       "zh/versions/2.0.7/building-blocks/plan",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.7/building-blocks/permission-system/overview",
                           "zh/versions/2.0.7/building-blocks/permission-system/permission-mode",
@@ -2662,7 +2809,7 @@
                       "zh/versions/2.0.7/building-blocks/rag",
                       "zh/versions/2.0.7/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.7/building-blocks/workspace/overview",
                           "zh/versions/2.0.7/building-blocks/workspace/run-workspace",
@@ -2674,7 +2821,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.7/deploy/agent-service",
                       "zh/versions/2.0.7/deploy/agent-team",
@@ -2682,7 +2829,7 @@
                       "zh/versions/2.0.7/deploy/rag",
                       "zh/versions/2.0.7/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "tag": "NEW",
                         "pages": [
                           "zh/versions/2.0.7/deploy/hub/overview",
@@ -2691,7 +2838,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "tag": "NEW",
                         "pages": [
                           "zh/versions/2.0.7/deploy/channel/overview",
@@ -2709,7 +2856,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.7/others/faq",
                       "zh/versions/2.0.7/others/change-log"
@@ -2721,7 +2868,7 @@
                 "version": "2.0.6",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.6/index",
                       "zh/versions/2.0.6/quickstart",
@@ -2729,11 +2876,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.6/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.6/building-blocks/agent/overview",
                           "zh/versions/2.0.6/building-blocks/agent/configure-agent",
@@ -2743,7 +2897,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.6/building-blocks/model/overview",
                           "zh/versions/2.0.6/building-blocks/model/llm",
@@ -2752,7 +2906,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.6/building-blocks/context/overview",
                           "zh/versions/2.0.6/building-blocks/context/environment-awareness",
@@ -2761,7 +2915,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.6/building-blocks/tool/overview",
                           "zh/versions/2.0.6/building-blocks/tool/python-tool",
@@ -2772,7 +2926,7 @@
                       },
                       "zh/versions/2.0.6/building-blocks/plan",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.6/building-blocks/permission-system/overview",
                           "zh/versions/2.0.6/building-blocks/permission-system/permission-mode",
@@ -2784,7 +2938,7 @@
                       "zh/versions/2.0.6/building-blocks/rag",
                       "zh/versions/2.0.6/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.6/building-blocks/workspace/overview",
                           "zh/versions/2.0.6/building-blocks/workspace/run-workspace",
@@ -2795,7 +2949,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.6/deploy/agent-service",
                       "zh/versions/2.0.6/deploy/agent-team",
@@ -2803,7 +2957,7 @@
                       "zh/versions/2.0.6/deploy/rag",
                       "zh/versions/2.0.6/deploy/workspace-manager",
                       {
-                        "group": "MCP 与技能中心",
+                        "group": "MCP \u4e0e\u6280\u80fd\u4e2d\u5fc3",
                         "tag": "NEW",
                         "pages": [
                           "zh/versions/2.0.6/deploy/hub/overview",
@@ -2812,7 +2966,7 @@
                         ]
                       },
                       {
-                        "group": "消息渠道",
+                        "group": "\u6d88\u606f\u6e20\u9053",
                         "tag": "NEW",
                         "pages": [
                           "zh/versions/2.0.6/deploy/channel/overview",
@@ -2829,7 +2983,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.6/others/faq",
                       "zh/versions/2.0.6/others/change-log"
@@ -2841,7 +2995,7 @@
                 "version": "2.0.5",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.5/index",
                       "zh/versions/2.0.5/quickstart",
@@ -2849,11 +3003,18 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.5/building-blocks/message-and-event",
                       {
-                        "group": "智能体",
+                        "group": "\u667a\u80fd\u4f53",
                         "pages": [
                           "zh/versions/2.0.5/building-blocks/agent/overview",
                           "zh/versions/2.0.5/building-blocks/agent/configure-agent",
@@ -2863,7 +3024,7 @@
                         ]
                       },
                       {
-                        "group": "模型",
+                        "group": "\u6a21\u578b",
                         "pages": [
                           "zh/versions/2.0.5/building-blocks/model/overview",
                           "zh/versions/2.0.5/building-blocks/model/llm",
@@ -2872,7 +3033,7 @@
                         ]
                       },
                       {
-                        "group": "上下文管理",
+                        "group": "\u4e0a\u4e0b\u6587\u7ba1\u7406",
                         "pages": [
                           "zh/versions/2.0.5/building-blocks/context/overview",
                           "zh/versions/2.0.5/building-blocks/context/environment-awareness",
@@ -2881,7 +3042,7 @@
                         ]
                       },
                       {
-                        "group": "工具",
+                        "group": "\u5de5\u5177",
                         "pages": [
                           "zh/versions/2.0.5/building-blocks/tool/overview",
                           "zh/versions/2.0.5/building-blocks/tool/python-tool",
@@ -2892,7 +3053,7 @@
                       },
                       "zh/versions/2.0.5/building-blocks/plan",
                       {
-                        "group": "权限系统",
+                        "group": "\u6743\u9650\u7cfb\u7edf",
                         "pages": [
                           "zh/versions/2.0.5/building-blocks/permission-system/overview",
                           "zh/versions/2.0.5/building-blocks/permission-system/permission-mode",
@@ -2904,7 +3065,7 @@
                       "zh/versions/2.0.5/building-blocks/rag",
                       "zh/versions/2.0.5/building-blocks/long-term-memory",
                       {
-                        "group": "工作区",
+                        "group": "\u5de5\u4f5c\u533a",
                         "pages": [
                           "zh/versions/2.0.5/building-blocks/workspace/overview",
                           "zh/versions/2.0.5/building-blocks/workspace/run-workspace",
@@ -2915,7 +3076,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.5/deploy/agent-service",
                       "zh/versions/2.0.5/deploy/agent-team",
@@ -2929,7 +3090,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.5/others/faq",
                       "zh/versions/2.0.5/others/change-log"
@@ -2941,7 +3102,7 @@
                 "version": "2.0.4",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.4/index",
                       "zh/versions/2.0.4/quickstart",
@@ -2949,7 +3110,14 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.4/building-blocks/message-and-event",
                       "zh/versions/2.0.4/building-blocks/agent",
@@ -2965,7 +3133,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.4/deploy/agent-service",
                       "zh/versions/2.0.4/deploy/agent-team",
@@ -2977,7 +3145,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.4/others/faq",
                       "zh/versions/2.0.4/others/change-log"
@@ -2989,7 +3157,7 @@
                 "version": "2.0.3",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.3/index",
                       "zh/versions/2.0.3/quickstart",
@@ -2997,7 +3165,14 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.3/building-blocks/message-and-event",
                       "zh/versions/2.0.3/building-blocks/agent",
@@ -3013,7 +3188,7 @@
                     ]
                   },
                   {
-                    "group": "智能体即服务",
+                    "group": "\u667a\u80fd\u4f53\u5373\u670d\u52a1",
                     "pages": [
                       "zh/versions/2.0.3/deploy/agent-service",
                       "zh/versions/2.0.3/deploy/agent-team",
@@ -3025,7 +3200,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.3/others/faq",
                       "zh/versions/2.0.3/others/change-log"
@@ -3037,7 +3212,7 @@
                 "version": "2.0.2",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/versions/2.0.2/index",
                       "zh/versions/2.0.2/quickstart",
@@ -3045,7 +3220,14 @@
                     ]
                   },
                   {
-                    "group": "核心模块",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u6838\u5fc3\u6a21\u5757",
                     "pages": [
                       "zh/versions/2.0.2/building-blocks/message-and-event",
                       "zh/versions/2.0.2/building-blocks/agent",
@@ -3058,7 +3240,7 @@
                     ]
                   },
                   {
-                    "group": "部署",
+                    "group": "\u90e8\u7f72",
                     "pages": [
                       "zh/versions/2.0.2/deploy/agent-service",
                       "zh/versions/2.0.2/deploy/agent-team",
@@ -3069,7 +3251,7 @@
                     ]
                   },
                   {
-                    "group": "其他",
+                    "group": "\u5176\u4ed6",
                     "pages": [
                       "zh/versions/2.0.2/others/faq"
                     ]
@@ -3085,7 +3267,7 @@
                 "version": "latest",
                 "groups": [
                   {
-                    "group": "快速开始",
+                    "group": "\u5feb\u901f\u5f00\u59cb",
                     "pages": [
                       "zh/reme/latest/overview",
                       "zh/reme/latest/quickstart",
@@ -3093,7 +3275,14 @@
                     ]
                   },
                   {
-                    "group": "集成",
+                    "group": "\u6559\u7a0b",
+                    "pages": [
+                      "en/tutorial/getting-started",
+                      "zh/tutorial/getting-started"
+                    ]
+                  },
+                  {
+                    "group": "\u96c6\u6210",
                     "pages": [
                       "zh/reme/latest/integration/overview",
                       "zh/reme/latest/integration/deployment",
@@ -3102,7 +3291,7 @@
                     ]
                   },
                   {
-                    "group": "资源",
+                    "group": "\u8d44\u6e90",
                     "pages": [
                       "zh/reme/latest/reference",
                       "zh/reme/latest/faq",
