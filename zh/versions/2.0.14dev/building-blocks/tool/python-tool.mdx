@@ -12,6 +12,7 @@ Python 工具是任意继承 `ToolBase` 基类的对象。AgentScope 提供了�
 | [切换工具后端](#切换工具后端) | 让内置工具运行在 Docker、E2B 等执行环境中 |
 | [自定义工具](#自定义工具) | 继承 `ToolBase`，声明 schema 并实现权限逻辑 |
 | [将函数包装为工具](#将函数包装为工具) | 用 `FunctionTool` 把普通 Python 函数变成工具 |
+| [直接返回工具结果](#直接返回工具结果) | 用成功的工具结果完成本次回复 |
 | [外部执行工具](#定义外部执行工具) | 把执行委派给人工或外部系统 |
 | [工具中间件](#工具中间件) | 在单个工具实例上挂载洋葱式钩子 |
 
@@ -396,6 +397,33 @@ weather_tool = FunctionTool(get_forecast, input_schema=WeatherInput)
 <Note>
 被包装的函数默认走 `ASK` 权限行为：用户必须为每次调用显式放行。需要自定义权限逻辑时，请直接继承 `ToolBase`。
 </Note>
+
+## 直接返回工具结果
+
+如果 Python 工具成功后已生成可直接交付的内容，可以在最后一个 `ToolChunk` 上设置 `return_direct=True`。等待本轮工具调用全部结束后，智能体会用请求直接返回的工具结果完成本次回复，省去下一轮模型调用。
+
+下面的示例注册了一个格式化回执的工具。将 `toolkit` 传给智能体，然后让它格式化编号为 `R-42` 的回执。
+
+```python title="直接返回回执"
+from agentscope.message import TextBlock
+from agentscope.tool import FunctionTool, ToolChunk, Toolkit
+
+
+def format_receipt(receipt_id: str) -> ToolChunk:
+    """根据编号格式化回执。"""
+    # 回执内容可直接作为最终回复。
+    return ToolChunk(
+        content=[TextBlock(text=f"回执 {receipt_id} 已就绪。")],
+        return_direct=True,
+    )
+
+
+toolkit = Toolkit(tools=[FunctionTool(format_receipt, is_read_only=True)])
+```
+
+工具调用成功后，`await agent.reply(...)` 返回的消息内容为「回执 R-42 已就绪。」。使用 `agent.reply_stream(...)` 时，工具输出仍会通过工具结果事件交付。传入 `yield_final_msg=True` 可以同时获取最终消息。
+
+流式工具应在最后一个片段上设置此标记，且聚合后的结果必须成功。同一批有多个工具请求直接返回时，智能体按原调用顺序合并这些结果。显式传入的 `structured_schema` 优先。
 
 ## 定义外部执行工具
 
