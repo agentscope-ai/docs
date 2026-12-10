@@ -12,6 +12,7 @@ A Python tool is any object satisfying the `ToolBase` interface. AgentScope ship
 | [Switch Tool Backend](#switch-tool-backend) | Run built-in tools against Docker, E2B, or other environments |
 | [Create Custom Tool](#create-custom-tool) | Subclass `ToolBase` with your own schema and permission logic |
 | [Wrap Function as Tool](#wrap-function-as-tool) | Turn a plain Python function into a tool with `FunctionTool` |
+| [Return Tool Output Directly](#return-tool-output-directly) | Finish an agent reply with the output of a successful tool |
 | [External Execution Tool](#define-external-execution-tool) | Delegate execution to a human or an external system |
 | [Tool Middleware](#tool-middleware) | Attach onion-style hooks to a tool instance |
 
@@ -396,6 +397,33 @@ weather_tool = FunctionTool(get_forecast, input_schema=WeatherInput)
 <Note>
 Wrapped functions default to `ASK` permission behavior: the user must explicitly allow each call. Subclass `ToolBase` directly when you need custom permission logic.
 </Note>
+
+## Return Tool Output Directly
+
+Set `return_direct=True` on the final `ToolChunk` when a successful Python tool already produces the answer to the request. After the current batch of tool calls finishes, the agent uses the requested tool output as its final reply and skips the next model call.
+
+This example registers a tool that returns a formatted receipt. Pass `toolkit` to your agent and ask it to format receipt `R-42`.
+
+```python title="Return a receipt directly"
+from agentscope.message import TextBlock
+from agentscope.tool import FunctionTool, ToolChunk, Toolkit
+
+
+def format_receipt(receipt_id: str) -> ToolChunk:
+    """Format a receipt using its identifier."""
+    # The receipt is ready to use as the final reply.
+    return ToolChunk(
+        content=[TextBlock(text=f"Receipt {receipt_id} is ready.")],
+        return_direct=True,
+    )
+
+
+toolkit = Toolkit(tools=[FunctionTool(format_receipt, is_read_only=True)])
+```
+
+After the tool call succeeds, `await agent.reply(...)` returns a message with `Receipt R-42 is ready.` With `agent.reply_stream(...)`, the tool output still arrives through tool result events. Pass `yield_final_msg=True` to also receive the final message.
+
+For a streaming tool, put the flag on its last chunk. The final result must be successful. If several tools request direct return in the same batch, the agent combines their outputs in the original call order. An explicit `structured_schema` takes priority.
 
 ## Define External Execution Tool
 
