@@ -47,6 +47,8 @@ type: {{user, feedback, project, reference}}
 {{memory content — for feedback/project types, structure as: rule/fact, then **Why:** and **How to apply:** lines}}
 ```
 
+When initializing the memory directory, Agentic Memory creates an empty `MEMORY.md` only if the file is missing. Initialization leaves the index intact even if another session sharing the directory creates it first.
+
 `MEMORY.md` stays short. It serves only as an index and is automatically injected into the system prompt. For example:
 
 ```text
