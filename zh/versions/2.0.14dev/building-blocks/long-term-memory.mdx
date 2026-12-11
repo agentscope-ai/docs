@@ -47,6 +47,8 @@ type: {{user, feedback, project, reference}}
 {{memory content — for feedback/project types, structure as: rule/fact, then **Why:** and **How to apply:** lines}}
 ```
 
+初始化记忆目录时，Agentic Memory 仅在 `MEMORY.md` 不存在时创建空文件。如果共用该目录的其他会话先创建了索引，初始化不会清空其中的内容。
+
 `MEMORY.md` 则保持简短，只作为索引并自动注入到系统提示中，示例如下：
 
 ```markdown
