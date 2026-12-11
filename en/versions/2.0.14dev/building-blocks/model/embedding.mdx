@@ -196,6 +196,8 @@ asyncio.run(main())
 
 When `max_file_number` or `max_cache_size` is exceeded, the oldest files are evicted first. To use a different backend (Redis, SQLite, ...), subclass `EmbeddingCacheBase` and implement its four methods: `store`, `retrieve`, `remove`, and `clear`.
 
+`GeminiEmbeddingModel` expects one embedding per input in each batch. If the API returns a different number, the model raises `ValueError` without caching that response. If a cached batch has the wrong number of embeddings, the model calls the API again and replaces that cache entry only when the response contains the expected number. You do not need to clear the cache manually.
+
 ## Custom Embedding Provider
 
 Adding an embedding provider follows the same steps as a [custom chat provider](/en/versions/2.0.14dev/building-blocks/model/llm#custom-provider).
