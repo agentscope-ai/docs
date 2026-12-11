@@ -196,6 +196,8 @@ asyncio.run(main())
 
 当超过 `max_file_number` 或 `max_cache_size` 时，最旧的文件会被优先淘汰。如需其他后端（Redis、SQLite 等），继承 `EmbeddingCacheBase` 并实现它的四个方法：`store`、`retrieve`、`remove`、`clear`。
 
+`GeminiEmbeddingModel` 要求每个批次中的每条输入对应一个嵌入向量。如果 API 返回的向量数量不符，模型会抛出 `ValueError`，且不会缓存该响应。如果已有缓存条目的向量数量不符，模型会重新请求 API，只有在向量数量正确时才会替换该条目，无需手动清除缓存。
+
 ## 自定义模型 API
 
 新增嵌入模型 API 的步骤与[自定义大语言模型 API](/zh/versions/2.0.14dev/building-blocks/model/llm#自定义模型-api)一致。
