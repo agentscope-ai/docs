@@ -50,6 +50,10 @@ to a callable that receives an isolated `AgentState` and returns a chat
 realtime agent. Configure its model, tools, and permissions for the task.
 The service connects delegation to the current persisted chat session.
 
+When the delegated chat agent compresses its context, WebRTC checkpoints
+save the summary and the shorter context. Previously saved messages remain
+available in the session's chat history.
+
 ## Core Concepts
 
 A speech-to-speech agent is built from three components:
