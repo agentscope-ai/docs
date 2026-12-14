@@ -34,6 +34,8 @@ AgentScope 为每个模块提供了开箱即用的默认实现，全部基于基
 | `ExcelParser` | Excel（`.xlsx` / `.xls`）解析器，按工作表顺序读取：<br/>- 每张表的内容渲染为 Markdown 或 JSON 文本，<br/>- 内嵌图片（`include_image=True` 时）作为独立 `DataBlock` 读取。<br/>`separate_sheet=True` 时元信息携带 `sheet` 字段。 | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel` |
 | `ImageParser` | 图片解析器，将整张图片读取为一个 `Section`                                                              | `image/png`<br/>`image/jpeg`<br/>`image/gif`<br/>`image/bmp`<br/>`image/webp`                                                                          |
 
+`PPTParser` 保留文本框中非空段落之间的空段落，忽略文本框首尾的空段落。
+
 <Tip>
 PDF、PPT、Word、Excel 解析依赖额外的第三方库，可以通过 `pip install agentscope[rag]` 一次性安装。
 </Tip>

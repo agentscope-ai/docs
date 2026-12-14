@@ -34,6 +34,8 @@ AgentScope ships out-of-the-box default implementations for every module, all in
 | `ExcelParser` | Excel (`.xlsx` / `.xls`) parser, reads the workbook sheet by sheet:<br/>- each sheet's table is rendered as Markdown or JSON text,<br/>- embedded images (with `include_image=True`) are read as standalone `DataBlock`s.<br/>With `separate_sheet=True` the metadata carries a `sheet` field. | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel` |
 | `ImageParser` | Image parser, reads the entire image as a single `Section` | `image/png`<br/>`image/jpeg`<br/>`image/gif`<br/>`image/bmp`<br/>`image/webp` |
 
+`PPTParser` preserves blank paragraphs between non-empty paragraphs in a text frame. It ignores blank paragraphs at the start and end of the frame.
+
 <Tip>
 The PDF, PPT, Word, and Excel parsers depend on additional third-party libraries; install them in one shot with `pip install agentscope[rag]`.
 </Tip>
