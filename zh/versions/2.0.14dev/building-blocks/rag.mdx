@@ -568,7 +568,11 @@ asyncio.run(main())
 | `delete_document(document_id)` | 删除文档及其托管分块 |
 | `aclose()` | 关闭句柄持有的 HTTP 客户端 |
 
-上传会在 RAGFlow 中启动异步任务。检索刚上传的文件前，需要通过 `list_documents()` 检查其处理状态，等待索引完成。上传被接受，并不代表该文档已经可以检索。
+上传会在 RAGFlow 中启动异步任务。检索刚上传的文件前，请轮询 `list_documents()`，按 `upload_document()` 返回的文档标识找到对应摘要。上传被接受，并不代表该文档已经可以检索。
+
+- 如果 `metadata` 中的 `ingestion_status` 非空，等待状态变为 `COMPLETED`。`FAILED` 和 `STOPPED` 都表示任务已结束，但索引未成功完成。
+- 如果没有该状态值，则查看旧版 `run` 字段：`DONE` 表示成功，`FAIL` 和 `CANCEL` 表示索引未完成。
+- 只有两个状态字段都没有值时，才用 `progress >= 1.0` 判断是否完成。有状态值时，以状态为准。轮询时请设置超时，避免一直等待未完成的任务。
 
 需要在服务端按元数据筛选时，按 [RAGFlow 原生筛选语法](https://ragflow.io/docs/v1.0.0-rc2/http_api_reference#retrieve-chunks) 设置 `RAGFlowConfig.metadata_condition`。`knn_top_k`、`rerank_id` 等检索默认值也在 `RAGFlowConfig` 中配置。
 

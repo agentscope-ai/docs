@@ -569,7 +569,11 @@ The handle exposes the following document operations:
 | `delete_document(document_id)` | Deletes the document and its managed chunks |
 | `aclose()` | Closes the HTTP client owned by the handle |
 
-Uploading starts asynchronous work in RAGFlow. Before searching a newly uploaded file, check its processing status through `list_documents()` and wait for indexing to finish. An accepted upload does not guarantee that the document is already searchable.
+Uploading starts asynchronous work in RAGFlow. Before searching a newly uploaded file, poll `list_documents()` and find the summary for the document ID returned by `upload_document()`. An accepted upload does not guarantee that the document is already searchable.
+
+- If `metadata` contains a non-empty `ingestion_status`, wait for `COMPLETED`. Treat `FAILED` and `STOPPED` as unsuccessful terminal states.
+- Otherwise, check the older `run` field: `DONE` means success, and `FAIL` and `CANCEL` mean indexing did not complete.
+- Use `progress >= 1.0` as a completion fallback only if neither status field has a value. When a status is present, let it take precedence over progress. Set a timeout on the polling loop so an unfinished upload cannot block indefinitely.
 
 For server-side metadata filtering, set `RAGFlowConfig.metadata_condition` using [RAGFlow's native filter syntax](https://ragflow.io/docs/v1.0.0-rc2/http_api_reference#retrieve-chunks). Other retrieval defaults, such as `knn_top_k` and `rerank_id`, are also configured on `RAGFlowConfig`.
 
