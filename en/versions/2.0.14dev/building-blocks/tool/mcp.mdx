@@ -85,6 +85,42 @@ client = MCPClient(
 )
 ```
 
+## Control MCPs Per Session
+
+The `enable_tools` and `disable_tools` options above are client configuration:
+they determine which tools an `MCPClient` exposes when it is created. When MCPs
+are managed through a workspace session, the workspace also supports runtime
+switches for the current session:
+
+- Pause or resume an entire MCP server with its server switch.
+- Enable or disable an individual tool without rebuilding the MCP connection.
+- Keep the server switch and tool switches independent. Resuming a server
+  restores the previous per-tool selections; it does not re-enable tools that
+  were individually disabled.
+
+The session-level server state is persisted with the session. Existing MCP
+declarations are enabled by default, so enabling this management flow does not
+require a migration. The state is isolated by session: changing an MCP in one
+session does not change the same MCP in another session.
+
+### Paused servers
+
+Pausing a server prevents new calls through that server. A call that is already
+in progress is allowed to finish. The switch can be changed even while the
+server is offline or its initial health check is still waiting.
+
+When a tool catalog has already been cached, the workspace can continue to show
+the tool names and their individual enabled states while the server is paused.
+This catalog is read-only until the server is resumed. If no catalog has been
+cached, the workspace reports that the tool list is unavailable rather than
+trying to start the server just to render the paused state. Re-enabling a
+server first shows a pending state while the workspace reconnects and refreshes
+its catalog.
+
+These controls apply to both local MCP clients and MCP clients dispatched
+through a sandbox gateway. The server switch is scoped to the selected
+`agent_id` and `session_id`; it is not a global switch for the workspace.
+
 ## Update HTTP Headers at Runtime
 
 The `headers` in `mcp_config` are fixed at construction. When an auth token rotates mid-session, call `set_runtime_headers()` on a Streamable HTTP client to replace the headers sent with subsequent requests — no rebuild and no reconnect:
