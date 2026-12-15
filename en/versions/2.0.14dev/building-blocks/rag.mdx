@@ -38,6 +38,8 @@ AgentScope ships out-of-the-box default implementations for every module, all in
 The PDF, PPT, Word, and Excel parsers depend on additional third-party libraries; install them in one shot with `pip install agentscope[rag]`.
 </Tip>
 
+Set `include_speaker_notes=True` on `PPTParser` to include nonblank speaker notes. The parser appends the notes after the visible content of each slide as a separate text `Section` with the same `slide` number and `speaker_notes=True` in its metadata.
+
 ### Chunker
 
 | Class | Description |

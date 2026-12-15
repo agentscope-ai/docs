@@ -38,6 +38,8 @@ AgentScope 为每个模块提供了开箱即用的默认实现，全部基于基
 PDF、PPT、Word、Excel 解析依赖额外的第三方库，可以通过 `pip install agentscope[rag]` 一次性安装。
 </Tip>
 
+为 `PPTParser` 设置 `include_speaker_notes=True` 可提取非空的演讲者备注。解析器会将备注作为独立的文本区段（`Section`）追加到每张幻灯片的可见内容之后，元信息包含该幻灯片的 `slide` 序号和 `speaker_notes=True`。
+
 ### 切块器
 
 | 类 | 描述 |
