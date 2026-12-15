@@ -576,6 +576,8 @@ asyncio.run(main())
 
 需要在服务端按元数据筛选时，按 [RAGFlow 原生筛选语法](https://ragflow.io/docs/v1.0.0-rc2/http_api_reference#retrieve-chunks) 设置 `RAGFlowConfig.metadata_condition`。`knn_top_k`、`rerank_id` 等检索默认值也在 `RAGFlowConfig` 中配置。
 
+`search()` 对每条文本查询只请求第一页，最多取回 100 个分块，以兼容 RAGFlow 中不支持分页的重排模型。多条查询的结果合并后按分数排序、去重，最终最多返回 `top_k` 个分块。
+
 要让智能体使用该数据集，可在[集成到智能体](#集成到智能体)的示例中，将句柄传给 `RAGMiddleware(knowledge_bases=[knowledge], ...)`。两种知识库实现都遵循 `KnowledgeBaseBase` 接口。在智能体结束使用或应用退出时，调用 `aclose()` 释放资源。
 
 ## 自定义拓展

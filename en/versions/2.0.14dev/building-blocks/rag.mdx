@@ -577,6 +577,8 @@ Uploading starts asynchronous work in RAGFlow. Before searching a newly uploaded
 
 For server-side metadata filtering, set `RAGFlowConfig.metadata_condition` using [RAGFlow's native filter syntax](https://ragflow.io/docs/v1.0.0-rc2/http_api_reference#retrieve-chunks). Other retrieval defaults, such as `knn_top_k` and `rerank_id`, are also configured on `RAGFlowConfig`.
 
+`search()` requests only the first page for each text query, with at most 100 chunks per page, so it works with RAGFlow rerankers that do not support pagination. For multiple queries, the combined results are deduplicated, sorted by score, and limited to `top_k` overall.
+
 To use this dataset in an agent, supply the handle in `RAGMiddleware(knowledge_bases=[knowledge], ...)` in the [agent integration examples](#integrating-with-an-agent). Both knowledge implementations share the `KnowledgeBaseBase` interface. Call `aclose()` after the agent finishes or during application shutdown.
 
 ## Custom Extensions
