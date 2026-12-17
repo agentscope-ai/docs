@@ -31,7 +31,7 @@ AgentScope 为每个模块提供了开箱即用的默认实现，全部基于基
 | `PDFParser`   | PDF 解析器，**每页一个 `Section`**，元信息中携带从 1 开始的页码 `page` 字段。                                                                  | `application/pdf`                                                                                                                                      |
 | `PPTParser`   | PowerPoint (`.pptx`) 解析器，按幻灯片顺序遍历形状：<br/>- 文本/表格合并为同一 `Section`，<br/>- 图片作为独立 `DataBlock` 读取。<br/>元信息中携带从 1 开始的幻灯片序号 `slide` 字段。 | `application/vnd.openxmlformats-officedocument.presentationml.presentation`                                                                            |
 | `WordParser` | Word（`.docx`）解析器，按文档元素顺序遍历：<br/>- 相邻段落（默认含表格）合并为同一文本 `Section`，<br/>- 内嵌图片作为独立 `DataBlock` 读取。 | `application/vnd.openxmlformats-officedocument.wordprocessingml.document` |
-| `ExcelParser` | Excel（`.xlsx` / `.xls`）解析器，按工作表顺序读取：<br/>- 每张表的内容渲染为 Markdown 或 JSON 文本，<br/>- 内嵌图片（`include_image=True` 时）作为独立 `DataBlock` 读取。<br/>`separate_sheet=True` 时元信息携带 `sheet` 字段。 | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel` |
+| `ExcelParser` | Excel（`.xlsx` / `.xlsm` / `.xls`）解析器，按工作表顺序读取：<br/>- 每张表的内容渲染为 Markdown 或 JSON 文本，<br/>- 内嵌图片（`include_image=True` 时）作为独立 `DataBlock` 读取。<br/>`separate_sheet=True` 时元信息携带 `sheet` 字段。<br/>`visible_sheets_only=True` 时会跳过隐藏和“非常隐藏”的工作表。<br/>`visible_cells_only=True` 时还会跳过隐藏的行和列，单元格坐标仍按工作表中的原位置标注。<br/>`fill_merged_cells=True` 时会把合并单元格区域左上角的值重复填入区域内的每个单元格。<br/>不会执行工作簿中的宏。 | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel`<br/>`application/vnd.ms-excel.sheet.macroenabled.12` |
 | `ImageParser` | 图片解析器，将整张图片读取为一个 `Section`                                                              | `image/png`<br/>`image/jpeg`<br/>`image/gif`<br/>`image/bmp`<br/>`image/webp`                                                                          |
 
 <Tip>
@@ -170,6 +170,9 @@ AgentScope 推荐通过**知识库句柄 `KnowledgeBase`** 作为入口使用 RA
         include_image=False,             # 是否抽取嵌入的图片
         separate_sheet=False,            # 是否让各工作表的内容互不混合
         table_format="markdown",         # 表格渲染格式："markdown" 或 "json"
+        visible_sheets_only=False,       # 是否跳过隐藏和“非常隐藏”的工作表
+        visible_cells_only=False,         # 是否跳过隐藏的行和列
+        fill_merged_cells=False,         # 是否把合并单元格的值填满整个合并区域
     )
 
     # 文件路径
