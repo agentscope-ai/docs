@@ -31,7 +31,7 @@ AgentScope ships out-of-the-box default implementations for every module, all in
 | `PDFParser` | PDF parser, **one `Section` per page**; the metadata carries a `page` field that starts at 1. | `application/pdf` |
 | `PPTParser` | PowerPoint (`.pptx`) parser, walks slides in order:<br/>- text/tables are merged into the same `Section`,<br/>- images are read as standalone `DataBlock`s.<br/>The metadata carries a `slide` field that starts at 1. | `application/vnd.openxmlformats-officedocument.presentationml.presentation` |
 | `WordParser` | Word (`.docx`) parser, walks the document element by element:<br/>- adjacent paragraphs (and, by default, tables) are merged into the same text `Section`,<br/>- embedded images are read as standalone `DataBlock`s. | `application/vnd.openxmlformats-officedocument.wordprocessingml.document` |
-| `ExcelParser` | Excel (`.xlsx` / `.xlsm` / `.xls`) parser, reads the workbook sheet by sheet:<br/>- each sheet's table is rendered as Markdown or JSON text,<br/>- embedded images (with `include_image=True`) are read as standalone `DataBlock`s.<br/>With `separate_sheet=True` the metadata carries a `sheet` field.<br/>With `visible_sheets_only=True` hidden and very hidden worksheets are skipped.<br/>Workbook macros are not executed. | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel`<br/>`application/vnd.ms-excel.sheet.macroenabled.12` |
+| `ExcelParser` | Excel (`.xlsx` / `.xlsm` / `.xls`) parser, reads the workbook sheet by sheet:<br/>- each sheet's table is rendered as Markdown or JSON text,<br/>- embedded images (with `include_image=True`) are read as standalone `DataBlock`s.<br/>With `separate_sheet=True` the metadata carries a `sheet` field.<br/>With `visible_sheets_only=True` hidden and very hidden worksheets are skipped.<br/>With `visible_cells_only=True` hidden rows and columns are skipped as well; cell coordinates keep their worksheet positions.<br/>Workbook macros are not executed. | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`<br/>`application/vnd.ms-excel`<br/>`application/vnd.ms-excel.sheet.macroenabled.12` |
 | `ImageParser` | Image parser, reads the entire image as a single `Section` | `image/png`<br/>`image/jpeg`<br/>`image/gif`<br/>`image/bmp`<br/>`image/webp` |
 
 <Tip>
@@ -171,6 +171,7 @@ Indexing a file goes through three steps — **file parsing → chunking → emb
         separate_sheet=False,            # Keep sheets in separate Sections
         table_format="markdown",         # Table rendering: "markdown" or "json"
         visible_sheets_only=False,       # Skip hidden and very hidden worksheets
+        visible_cells_only=False,         # Skip hidden rows and columns
     )
 
     # File path
