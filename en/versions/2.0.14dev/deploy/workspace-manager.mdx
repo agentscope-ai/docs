@@ -15,6 +15,7 @@ Highlights:
 | Class | Description |
 |-------|-------------|
 | `LocalWorkspaceManager` | Bare-metal workspaces under a host directory. Zero infra, no sandboxing — the agent runs against your host filesystem. |
+| `FinShieldWorkspaceManager` | Uses locally installed FinShield on Windows, macOS, or Linux. Allocates persistent directories automatically. |
 | `BubblewrapWorkspaceManager` | One [bubblewrap](https://github.com/containers/bubblewrap) sandbox per workspace, under a host directory. Needs only the `bwrap` binary on a Linux host, but shares the host network namespace. |
 | `DockerWorkspaceManager` | One Docker container per workspace, host directory bind-mounted for persistence. Requires a reachable Docker daemon. |
 | `E2BWorkspaceManager` | Managed cloud sandboxes via [E2B](https://e2b.dev). Sandboxes auto-suspend when idle and resume on next access. |
@@ -22,7 +23,9 @@ Highlights:
 | `OpenSandboxWorkspaceManager` | Managed cloud sandboxes via [OpenSandbox](https://github.com/agentscope-ai/opensandbox). Sandboxes carry their own filesystem across pause/resume; reattachment is by sandbox metadata, so any service replica can reconnect. |
 | `K8sWorkspaceManager` | One Pod + PVC per workspace on a Kubernetes cluster. Fits production clusters where you already run other workloads. |
 
-Every manager caches its workspaces and evicts them `ttl` seconds after the last access (3600 by default). `LocalWorkspaceManager` collects expired entries on the next `get_workspace()` call; the sandboxed managers additionally run a background sweeper every `sweep_interval` seconds, so an idle container, sandbox, or Pod is released without waiting for the next request.
+The other managers cache their workspaces and evict them `ttl` seconds after the last access (3600 by default). `LocalWorkspaceManager` collects expired entries on the next `get_workspace()` call; the other sandboxed managers additionally run a background sweeper every `sweep_interval` seconds, so an idle container, sandbox, or Pod is released without waiting for the next request.
+
+`FinShieldWorkspaceManager` caches workspaces until `close()` or `close_all()` is called. Closing releases processes and retains files; it does not use TTL eviction.
 
 <Tip>
 For an in-depth look at what a workspace *is* (filesystem layout, gateway, MCP wiring, builtin tools), see the [Workspace](/en/versions/2.0.14dev/building-blocks/workspace/overview) building-block chapter.
@@ -49,6 +52,18 @@ workspace_manager = LocalWorkspaceManager(
     isolation=IsolationPolicy.PER_AGENT,
 )
 
+app = create_app(
+    # ...existing code...
+    workspace_manager=workspace_manager,
+)
+```
+
+```python FinShield
+from agentscope.app import create_app
+from agentscope.app.workspace_manager import FinShieldWorkspaceManager
+
+# Discover FinShield and allocate persistent workspace directories.
+workspace_manager = FinShieldWorkspaceManager()
 app = create_app(
     # ...existing code...
     workspace_manager=workspace_manager,

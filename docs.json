@@ -99,6 +99,7 @@
                         "pages": [
                           "en/versions/2.0.14dev/building-blocks/workspace/overview",
                           "en/versions/2.0.14dev/building-blocks/workspace/run-workspace",
+                          "en/versions/2.0.14dev/building-blocks/workspace/finshield",
                           "en/versions/2.0.14dev/building-blocks/workspace/manage-resources",
                           "en/versions/2.0.14dev/building-blocks/workspace/mcp-gateway"
                         ]
@@ -1694,6 +1695,7 @@
                         "pages": [
                           "zh/versions/2.0.14dev/building-blocks/workspace/overview",
                           "zh/versions/2.0.14dev/building-blocks/workspace/run-workspace",
+                          "zh/versions/2.0.14dev/building-blocks/workspace/finshield",
                           "zh/versions/2.0.14dev/building-blocks/workspace/manage-resources",
                           "zh/versions/2.0.14dev/building-blocks/workspace/mcp-gateway"
                         ]

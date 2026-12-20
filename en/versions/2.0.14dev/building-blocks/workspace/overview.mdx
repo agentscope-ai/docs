@@ -11,11 +11,12 @@ A workspace is the agent's execution environment. It supplies the resources the 
 | Skills | Markdown instruction sets stored under `skills/`, loadable by the agent's `Skill` viewer |
 | Context offloading | Persistent storage for compressed messages and truncated tool results, via the `Offloader` protocol |
 
-AgentScope ships seven workspace implementations, one per execution environment. All of them expose the same interface, so the same agent code runs against any backend:
+AgentScope ships eight workspace implementations, one per execution environment. All of them expose the same interface, so the same agent code runs against any backend:
 
 | Class | Environment | Persistence |
 |-------|-------------|-------------|
 | `LocalWorkspace` | Host filesystem | `workdir` on the host |
+| `FinShieldWorkspace` | [Local FinShield](/en/versions/2.0.14dev/building-blocks/workspace/finshield) on Windows, macOS, or Linux | Automatically allocated host directory, or a custom `workdir`; files remain after close |
 | `BubblewrapWorkspace` | Linux [bubblewrap](https://github.com/containers/bubblewrap) sandbox | Host `host_workdir` mounted at `/workspace`; omit it for an ephemeral temp directory |
 | `DockerWorkspace` | Docker container | Host `workdir` bind-mounted to `/workspace`; omit it for an ephemeral container |
 | `E2BWorkspace` | [E2B](https://e2b.dev) cloud sandbox | Sandbox filesystem; reattached by sandbox metadata |
@@ -35,6 +36,8 @@ Every implementation derives from `WorkspaceBase`, whose methods fall into four 
 | Dynamic management | `add_mcp()` / `remove_mcp()` / `add_skill()` / `remove_skill()` | The developer or service, at runtime |
 
 For the sandboxed backends (Bubblewrap, Docker, E2B, Daytona, K8s, OpenSandbox), MCP servers run *inside* the isolated environment; the host reaches them through an in-workspace gateway, covered in [MCP Gateway](/en/versions/2.0.14dev/building-blocks/workspace/mcp-gateway).
+
+FinShield runs local stdio MCP servers through its native launcher and connects over stdio directly.
 
 ## Next Steps
 

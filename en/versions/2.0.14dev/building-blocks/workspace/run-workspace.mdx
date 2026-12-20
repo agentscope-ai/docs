@@ -35,6 +35,18 @@ Each backend has its own persistence model and directory layout. Pick the tab ma
     The `Glob` and `Grep` tools returned by `await workspace.list_tools()` use `workdir` as their default search directory. An omitted `path` or `path="."` searches the workspace; `path="src"` searches its `src` subdirectory. An absolute `path` selects that location directly. These defaults apply even when the Python process was launched from a different directory.
   </Tab>
 
+  <Tab title="FinShield">
+    `FinShieldWorkspace` uses the FinShield installation on your Windows, macOS, or Linux host. Follow [Use Local FinShield](/en/versions/2.0.14dev/building-blocks/workspace/finshield) to install it and try a complete example. The workspace discovers the CLI and allocates its own data directory; files remain after close.
+
+    ```python FinShield
+    from agentscope.workspace import FinShieldWorkspace
+
+    # Discover the installed runtime, current Python, and data directory.
+    workspace = FinShieldWorkspace()
+    await workspace.initialize()
+    ```
+  </Tab>
+
   <Tab title="Bubblewrap">
     `BubblewrapWorkspace` runs every command through [bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`), so it needs no daemon or cloud account, only the `bwrap` binary on a Linux host. `host_workdir` is mounted read-write at `/workspace` and holds the persisted state; omit it for an ephemeral temp directory removed on close.
 

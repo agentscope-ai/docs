@@ -15,6 +15,7 @@ description: "在服务中分配、管理智能体的运行环境（Workspace）
 | 类 | 说明 |
 |-------|-------------|
 | `LocalWorkspaceManager` | 直接落在宿主目录下的裸机式 workspace。零基础设施、零沙箱化 —— 智能体直接跑在开发者的宿主文件系统上。 |
+| `FinShieldWorkspaceManager` | 使用 Windows、macOS 或 Linux 上已安装的 FinShield，自动分配持久化目录。 |
 | `BubblewrapWorkspaceManager` | 每个 workspace 对应一个 [bubblewrap](https://github.com/containers/bubblewrap) 沙箱，落在宿主目录下。只需 Linux 主机上装有 `bwrap`，但与宿主共享网络命名空间。 |
 | `DockerWorkspaceManager` | 每个 workspace 对应一个 Docker 容器，宿主目录以 bind mount 的方式挂进去做持久化。需要一个可达的 Docker daemon。 |
 | `E2BWorkspaceManager` | 通过 [E2B](https://e2b.dev) 托管的云沙箱。空闲时自动挂起，下一次访问时恢复。 |
@@ -22,7 +23,9 @@ description: "在服务中分配、管理智能体的运行环境（Workspace）
 | `OpenSandboxWorkspaceManager` | 通过 [OpenSandbox](https://github.com/agentscope-ai/opensandbox) 托管的云沙箱。沙箱在暂停/恢复之间保留自己的文件系统；重新挂接依据沙箱 metadata 进行，因此任意服务副本都能重连。 |
 | `K8sWorkspaceManager` | 在 Kubernetes 集群上为每个 workspace 起一个 Pod + PVC。适合已经在跑其他负载的生产集群。 |
 
-所有 manager 都会缓存自己创建的 workspace，并在最后一次访问的 `ttl` 秒（默认 3600）后驱逐它。`LocalWorkspaceManager` 在下一次 `get_workspace()` 调用时顺带回收过期项；沙箱类 manager 还会每隔 `sweep_interval` 秒跑一次后台 sweeper，因此空闲的容器、沙箱或 Pod 无需等到下一个请求就会被释放。
+除 FinShield 外，这些 manager 都会缓存自己创建的 workspace，并在最后一次访问的 `ttl` 秒（默认 3600）后驱逐它。`LocalWorkspaceManager` 在下一次 `get_workspace()` 调用时顺带回收过期项；沙箱类 manager 还会每隔 `sweep_interval` 秒跑一次后台 sweeper，因此空闲的容器、沙箱或 Pod 无需等到下一个请求就会被释放。
+
+`FinShieldWorkspaceManager` 缓存工作区，直到调用 `close()` 或 `close_all()`。关闭时释放进程并保留文件，不使用 TTL 回收。
 
 <Tip>
 想深入了解 workspace *究竟是什么*（文件系统布局、gateway、MCP 接线、内置工具），请看 [Workspace](/zh/versions/2.0.14dev/building-blocks/workspace/overview) 章节。
@@ -30,7 +33,7 @@ description: "在服务中分配、管理智能体的运行环境（Workspace）
 
 ## 接入智能体服务
 
-在 `create_app` 入口处设置对应的 `WorkspaceManager` 实例即可。下面是七种内置实现的示例：
+在 `create_app` 入口处设置对应的 `WorkspaceManager` 实例即可。下面是各内置实现的示例：
 
 <CodeGroup>
 
@@ -49,6 +52,18 @@ workspace_manager = LocalWorkspaceManager(
     isolation=IsolationPolicy.PER_AGENT,
 )
 
+app = create_app(
+    # ...existing code...
+    workspace_manager=workspace_manager,
+)
+```
+
+```python FinShield
+from agentscope.app import create_app
+from agentscope.app.workspace_manager import FinShieldWorkspaceManager
+
+# 自动查找 FinShield，并分配持久化工作区目录。
+workspace_manager = FinShieldWorkspaceManager()
 app = create_app(
     # ...existing code...
     workspace_manager=workspace_manager,

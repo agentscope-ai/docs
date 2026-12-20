@@ -35,6 +35,18 @@ description: "在任意后端上创建工作区，并接入智能体"
     `await workspace.list_tools()` 返回的 `Glob` 和 `Grep` 工具以 `workdir` 为默认搜索目录。省略 `path` 或传入 `path="."` 时搜索工作区，传入 `path="src"` 时搜索工作区内的 `src` 子目录；绝对路径则直接指定搜索位置。即使 Python 进程从其他目录启动，也会使用上述搜索目录。
   </Tab>
 
+  <Tab title="FinShield">
+    `FinShieldWorkspace` 使用 Windows、macOS 或 Linux 主机上已安装的 FinShield。按[使用本机 FinShield](/zh/versions/2.0.14dev/building-blocks/workspace/finshield)完成安装并运行完整示例。工作区自动查找程序、分配数据目录，关闭后保留文件。
+
+    ```python FinShield
+    from agentscope.workspace import FinShieldWorkspace
+
+    # 自动查找本机运行时，使用当前 Python，并分配数据目录。
+    workspace = FinShieldWorkspace()
+    await workspace.initialize()
+    ```
+  </Tab>
+
   <Tab title="Bubblewrap">
     `BubblewrapWorkspace` 通过 [bubblewrap](https://github.com/containers/bubblewrap)（`bwrap`）执行每一条命令，无需守护进程或云端账号，只要 Linux 主机上装有 `bwrap` 即可。`host_workdir` 以读写方式挂载到沙箱内的 `/workspace`，用于保存状态；不传该参数则使用临时目录，关闭时一并删除。
 
