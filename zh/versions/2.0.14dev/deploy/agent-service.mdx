@@ -224,7 +224,7 @@ uvicorn.run(app, host="0.0.0.0", port=8000)
   额外的 ASGI 中间件（例如协议适配器、CORS、鉴权）。
 </ParamField>
 <ParamField path="extra_agent_middlewares" type="AgentMiddlewareFactory | None" default="None">
-  异步工厂 `(user_id, agent_id, session_id, workspace) -> Awaitable[list[MiddlewareBase]]`，在每次组装智能体（即每轮 chat 或每次 schedule 触发）时被调用一次。返回的中间件会在智能体运行前追加到框架自带的中间件（例如 `ToolOffloadMiddleware`）之后，可用于产出按用户 / 会话区分的中间件，比如审计日志、租户隔离或自定义鉴权逻辑。`workspace` 是该会话解析出的 `WorkspaceBase`，提供 `workdir` 与 `get_backend()`，供 `AgenticMemoryMiddleware` 这类依赖文件系统的中间件使用；只接受前三个参数的旧式工厂继续可用，服务会探测签名，只向接受第四个参数的工厂传入 `workspace`。
+  异步工厂 `(user_id, agent_id, session_id, workspace) -> Awaitable[list[MiddlewareBase]]`，在每次组装智能体（即每轮 chat 或每次 schedule 触发）时被调用一次。返回的中间件会在智能体运行前追加到框架自带的中间件（例如 `ToolOffloadMiddleware`）之后，可用于产出按用户 / 会话区分的中间件，比如审计日志、租户隔离或自定义鉴权逻辑。`workspace` 是该会话解析出的 `WorkspaceBase`，提供 `workdir` 与 `get_backend()`，供 `AgenticMemoryMiddleware` 这类依赖文件系统的中间件使用；只接受前三个参数的旧式工厂继续可用，服务会探测签名，只向接受第四个参数的工厂传入 `workspace`。实时语音会话同样会调用该工厂，此时实时智能体只对自身执行的工具应用 `on_check_permission` 钩子。
 </ParamField>
 <ParamField path="extra_agent_tools" type="AgentToolFactory | None" default="None">
   异步工厂 `(user_id, agent_id, session_id) -> Awaitable[list[ToolBase]]`，在每次组装智能体时被调用一次。返回的工具会与工作区派生的工具一起合并到 toolkit 的 `"basic"` 分组里，便于按调用者动态决定可用工具（例如按租户接入、按用户使用各自凭证的工具）。

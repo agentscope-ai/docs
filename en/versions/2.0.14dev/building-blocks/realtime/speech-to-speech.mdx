@@ -267,6 +267,10 @@ Keeping the three apart means a client reconnecting does not lose the model sess
   The turn aggregator that merges split sentences and drops empty acknowledgements. Uses the default configuration when omitted.
 </ParamField>
 
+<ParamField path="middlewares" type="list[MiddlewareBase] | None" default="None">
+  Middlewares applied to the tools the realtime agent runs itself. Only the `on_check_permission` hook is supported, and other hooks are ignored. Each hook runs before the built-in permission check and can allow, deny, or ask for confirmation. These middlewares are not passed to the agent built by `delegation_agent_factory`.
+</ParamField>
+
 Its core methods are:
 
 | Method | Purpose |

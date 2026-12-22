@@ -270,6 +270,10 @@ pip install "agentscope[realtime]"
   回合整理器，负责合并被切开的句子与过滤无内容应答，省略时使用默认配置。
 </ParamField>
 
+<ParamField path="middlewares" type="list[MiddlewareBase] | None" default="None">
+  作用于实时智能体自身所执行工具的中间件。仅支持 `on_check_permission` 钩子，其他钩子会被忽略。该钩子在内置权限检查之前运行，可以允许、拒绝或要求用户确认。这些中间件不会传给由 `delegation_agent_factory` 构建的智能体。
+</ParamField>
+
 `RealtimeAgent` 的核心方法如下：
 
 | 方法 | 作用 |
